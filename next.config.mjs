@@ -29,6 +29,27 @@ const nextConfig = {
         destination: '/san-pham/:prod',
         permanent: true,
       },
+      // Slug sản phẩm cũ đã đổi tên, Google vẫn còn hiển thị (Search Console 12/2026) → 301 về trang mới
+      {
+        source: '/san-pham/may-hut-chan-khong-buong-sau-cong-nghiep-dz-400-2d',
+        destination: '/san-pham/may-hut-chan-khong-buong-sau-cong-nghiep',
+        permanent: true,
+      },
+      {
+        source: '/san-pham/may-hut-chan-khong-cong-nghiep-dz-500-2e',
+        destination: '/san-pham/may-hut-chan-khong-cong-nghiep',
+        permanent: true,
+      },
+      {
+        source: '/san-pham/may-got-qua-bi-ngo-tron-tu-ong',
+        destination: '/san-pham/may-got-qua-bi-ngo-tron-tu-dong',
+        permanent: true,
+      },
+      {
+        source: '/san-pham/may-dan-nhan-decal-chai-tron-tu-ong',
+        destination: '/san-pham/may-dan-nhan-decal-chai-tron-tu-dong',
+        permanent: true,
+      },
     ];
   },
 
