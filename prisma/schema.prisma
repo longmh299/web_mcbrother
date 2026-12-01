@@ -21,6 +21,7 @@ model Category {
   canonicalUrl    String?
   metaDescription String?
   metaTitle       String?
+  description     String? // bài giới thiệu dài (HTML) hiện cuối trang danh mục
   nofollow        Boolean    @default(false)
   noindex         Boolean    @default(false)
   ogImage         String?

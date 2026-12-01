@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft, ExternalLink, Loader2, Save, Trash2 } from "lucide-react";
 import { slugify } from "@/lib/slug";
+import RichEditor from "@/components/RichEditor";
 import { deleteCategory, saveCategory } from "@/app/admin/categories/actions";
 import { deletePostCategory, savePostCategory } from "@/app/admin/news-categories/actions";
 import { Card, CharCount, Field, ImagePicker, ImageUrlInput, Switch, Toast, btnCls, inputCls, useToast } from "./ui";
@@ -23,6 +24,8 @@ export type CategoryFormData = {
   banner: string;
   metaTitle: string;
   metaDescription: string;
+  /** Bài giới thiệu dài (HTML) — chỉ danh mục sản phẩm */
+  description?: string;
   canonicalUrl: string;
   ogImage: string;
   noindex: boolean;
@@ -99,6 +102,7 @@ export default function CategoryForm({
   const [deleting, setDeleting] = useState(false);
   const [dirty, setDirty] = useState(false);
   const markDirty = useCallback(() => setDirty(true), []);
+  const mountedAt = useRef(Date.now());
 
   const [name, setName] = useState(initial.name);
   const [slug, setSlug] = useState(initial.slug);
@@ -292,6 +296,21 @@ export default function CategoryForm({
               hint="Ảnh ngang, tối thiểu 1200px chiều rộng."
             />
           </Card>
+
+          {kind === "product" && (
+            <Card
+              title="Nội dung giới thiệu"
+              desc="Bài giới thiệu danh mục (phân loại, cách chọn máy, FAQ…) hiện bên dưới danh sách sản phẩm. Giúp Google hiểu trang và lên top từ khoá danh mục."
+            >
+              <RichEditor
+                name="description"
+                value={initial.description ?? ""}
+                onChange={() => {
+                  if (Date.now() - mountedAt.current > 1500) markDirty();
+                }}
+              />
+            </Card>
+          )}
         </div>
 
         <aside className="space-y-6 lg:sticky lg:top-24 lg:self-start">

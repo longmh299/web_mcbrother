@@ -26,6 +26,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ p
         banner: "",
         metaTitle: "",
         metaDescription: "",
+        description: "",
         canonicalUrl: "",
         ogImage: "",
         noindex: false,

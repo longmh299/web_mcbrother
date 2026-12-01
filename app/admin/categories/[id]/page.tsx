@@ -47,6 +47,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
         banner: s(c.banner),
         metaTitle: s(c.metaTitle),
         metaDescription: s(c.metaDescription),
+        description: s(c.description),
         canonicalUrl: s(c.canonicalUrl),
         ogImage: s(c.ogImage),
         noindex: c.noindex,
