@@ -56,7 +56,10 @@ export async function saveCategoryGeneric(kind: CatKind, fd: FormData): Promise<
     noindex: bool(fd, "noindex"),
     nofollow: bool(fd, "nofollow"),
   };
-  if (kind === "category") data.isFeatured = bool(fd, "isFeatured");
+  if (kind === "category") {
+    data.isFeatured = bool(fd, "isFeatured");
+    data.description = orNull(str(fd, "description"));
+  }
 
   try {
     const dup = await model(kind).findFirst({ where: { slug, ...(id ? { NOT: { id } } : {}) }, select: { id: true } });

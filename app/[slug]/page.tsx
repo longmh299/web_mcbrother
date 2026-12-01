@@ -7,6 +7,7 @@ import { prisma } from "@/lib/prisma";
 import { abs } from "@/lib/site";
 import { brandTitle, metaDescription, absImage, breadcrumbJsonLd, ldJson } from "@/lib/seo";
 import { redirect, notFound } from "next/navigation";
+import { sanitizeHtml } from "@/lib/sanitize";
 import Image from "next/image";
 import Link from "next/link";
 export const runtime = "nodejs";
@@ -154,6 +155,9 @@ export default async function CategoryPage(
   // Lớp ảnh dùng chung: nền xám nhạt của ảnh gốc → trắng, hoà vào khung
   const imgCls = "object-contain mix-blend-multiply [filter:brightness(1.05)_contrast(1.05)]";
 
+  // Bài giới thiệu danh mục (nhập ở admin) — làm sạch HTML trước khi hiển thị
+  const introHtml = sanitizeHtml(c.description);
+
   return (
     <main className="bg-[var(--color-bg)] text-[var(--color-ink)]">
       <script
@@ -284,6 +288,16 @@ export default async function CategoryPage(
           </div>
         )}
       </section>
+
+      {/* ===== BÀI GIỚI THIỆU DANH MỤC ===== */}
+      {introHtml && (
+        <section className="mx-auto max-w-[1320px] px-4 pb-16 md:px-8 md:pb-24">
+          <div
+            className="prose prose-slate max-w-[860px] prose-h2:text-[22px] prose-h2:font-semibold prose-p:leading-relaxed prose-a:text-[var(--color-accent)] prose-img:rounded-xl"
+            dangerouslySetInnerHTML={{ __html: introHtml }}
+          />
+        </section>
+      )}
 
     </main>
   );
