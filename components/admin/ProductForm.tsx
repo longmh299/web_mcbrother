@@ -9,6 +9,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft, ExternalLink, Loader2, Plus, Save, Sparkles, Trash2 } from "lucide-react";
 import RichEditor from "@/components/RichEditor";
 import SeoSuggestButton from "./SeoSuggestButton";
+import AiFromFile, { type AiFromFileResult } from "./AiFromFile";
 import { slugify } from "@/lib/slug";
 import { saveProduct } from "@/app/admin/products/actions";
 import {
@@ -148,6 +149,41 @@ export default function ProductForm({
     setSpec((s) => fn(structuredClone(s)));
     markDirty();
   };
+
+  // ----- điền form từ bản nháp AI (file báo giá) -----
+  const galleryAddRef = useRef<((img: GalleryImage) => void) | null>(null);
+  function applyAiDraft({ draft: d }: AiFromFileResult) {
+    const f = formRef.current;
+    const setField = (n: string, v: string) => {
+      const el = f?.querySelector<HTMLInputElement | HTMLSelectElement>(`[name="${n}"]`);
+      if (el) el.value = v;
+    };
+    if (d.name) setName(d.name);
+    if (d.slug) {
+      setSlug(d.slug);
+      setSlugAuto(false);
+    }
+    setPrice(""); // web không công khai giá
+    setShort(d.short);
+    setMetaTitle(d.metaTitle);
+    setMetaDesc(d.metaDescription);
+    setField("sku", d.sku);
+    for (const k of ["power", "voltage", "weight", "dimensions", "functions", "material"] as const) setField(k, d[k]);
+    if (d.warranty) setField("warranty", d.warranty);
+    if (d.categoryId) setField("categoryId", String(d.categoryId));
+    attrs.setItems(d.attributes);
+    faqs.setItems(d.faqs);
+    const tm = (window as any).tinymce;
+    const ed = tm?.get?.("editor") || tm?.activeEditor;
+    if (ed) {
+      ed.setContent(d.descriptionHtml);
+      ed.undoManager?.add();
+      ed.fire?.("change");
+      ed.fire?.("input");
+    }
+    markDirty();
+    setToast({ type: "success", text: "AI đã điền sẵn form — đọc lại, chọn ảnh rồi mới Lưu" });
+  }
 
   // TinyMCE báo "thay đổi" cả lúc khởi tạo → bỏ qua 1.5s đầu
   const mountedAt = useRef(Date.now());
@@ -301,6 +337,16 @@ export default function ProductForm({
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
         {/* ===================== CỘT CHÍNH ===================== */}
         <div className="min-w-0 space-y-6">
+          <AiFromFile
+            isNew={isNew}
+            onApply={applyAiDraft}
+            onSetCover={(u) => {
+              setCover(u);
+              markDirty();
+            }}
+            onAddGallery={(u) => galleryAddRef.current?.({ url: u, alt: "" })}
+          />
+
           <Card id="co-ban" title="Thông tin cơ bản">
             <div className="grid gap-4 sm:grid-cols-2">
               <Field label="Tên sản phẩm" required className="sm:col-span-2">
@@ -398,7 +444,7 @@ export default function ProductForm({
               </Field>
 
               <Field label="Thư viện ảnh" hint="Ảnh phụ hiển thị sau ảnh đại diện. Có thể chọn nhiều ảnh cùng lúc.">
-                <GalleryField name="images" initial={initial.images} folder="mcbrother/products" onDirty={markDirty} />
+                <GalleryField name="images" initial={initial.images} folder="mcbrother/products" onDirty={markDirty} addRef={galleryAddRef} />
               </Field>
 
               <Field label="Video" hint="Tải video quay máy từ điện thoại/máy tính lên, hoặc dán link YouTube.">

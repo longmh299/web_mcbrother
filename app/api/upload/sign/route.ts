@@ -22,10 +22,18 @@ export async function POST(req: Request) {
   }
 
   const body = await req.json().catch(() => ({}));
-  const kind = body?.kind === 'video' ? 'video' : 'image';
+  // raw = file tài liệu (báo giá .docx/.pdf/.xlsx…) để AI đọc, không hiển thị trên web
+  const kind = body?.kind === 'video' ? 'video' : body?.kind === 'raw' ? 'raw' : 'image';
   const raw = String(body?.folder || '').trim();
   // Chỉ cho upload vào thư mục mcbrother/...
-  const folder = /^mcbrother(\/[a-z0-9_-]+)*$/i.test(raw) ? raw : kind === 'video' ? 'mcbrother/videos' : 'mcbrother/products';
+  const folder =
+    kind === 'raw'
+      ? 'mcbrother/sources'
+      : /^mcbrother(\/[a-z0-9_-]+)*$/i.test(raw)
+        ? raw
+        : kind === 'video'
+          ? 'mcbrother/videos'
+          : 'mcbrother/products';
 
   const params: Record<string, string | number | boolean> = {
     timestamp: Math.round(Date.now() / 1000),
