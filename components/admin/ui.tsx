@@ -361,13 +361,17 @@ export function GalleryField({
   initial,
   folder,
   onDirty,
+  addRef,
 }: {
   name: string;
   initial: GalleryImage[];
   folder?: string;
   onDirty?: () => void;
+  /** cho component cha thêm ảnh vào thư viện (VD ảnh lấy từ file báo giá) */
+  addRef?: React.MutableRefObject<((img: GalleryImage) => void) | null>;
 }) {
   const list = useList<GalleryImage>(initial, onDirty);
+  if (addRef) addRef.current = list.add;
   const fileRef = useRef<HTMLInputElement>(null);
   const { busy, upload } = useUploader(folder);
   const [drag, setDrag] = useState(false);
