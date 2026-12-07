@@ -7,7 +7,7 @@ import { isBotUA, isExcludedIp } from "@/lib/track-filter";
 
 export const runtime = "nodejs";
 
-const TYPES = new Set(["call", "zalo", "messenger", "email", "quote", "form"]);
+const TYPES = new Set(["call", "zalo", "messenger", "email", "quote", "form", "chatbot"]);
 
 // Header "x-track" cho biết lý do (xem ở tab Network khi kiểm tra): saved | skip-admin | skip-bot | skip-ip | ...
 const noContent = (why = "skip") => new Response(null, { status: 204, headers: { "x-track": why } });

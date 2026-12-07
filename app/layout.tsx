@@ -25,6 +25,7 @@ import { SITE_URL, SITE } from "@/lib/site";
 import { DEFAULT_OG_IMAGE } from "@/lib/seo";
 import PublicOnly from "@/components/PublicOnly";
 import ClickTracker from "@/components/ClickTracker";
+import ChatBot from "@/components/ChatBot.client";
 
 export const metadata: Metadata = {
   // Gốc để Next tự đổi đường dẫn tương đối (ảnh OG, canonical) thành URL đầy đủ
@@ -70,6 +71,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Footer />
           <CallCTA />
           <CTA side="right" zalo="0834551888" defaultOpen />
+          {/* Trợ lý tư vấn AI (cần ANTHROPIC_API_KEY hoặc OPENAI_API_KEY) */}
+          <ChatBot />
         </PublicOnly>
         {/* <MessengerBtn /> */}
       </body>
