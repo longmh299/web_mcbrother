@@ -1,7 +1,7 @@
 // app/admin/thong-ke/page.tsx
 // Thống kê lượt khách bấm liên hệ: Gọi / Zalo / Messenger / Email / Báo giá / Gửi form.
 import Link from "next/link";
-import { Mail, MessageCircle, Monitor, Phone, Send, Smartphone, FileText, MousePointerClick } from "lucide-react";
+import { Mail, MessageCircle, Monitor, Phone, Send, Smartphone, FileText, MousePointerClick, Bot } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { LEAD_TYPES, type LeadType } from "@/lib/track";
 
@@ -19,6 +19,7 @@ const ICON: Record<LeadType, any> = {
   email: Mail,
   quote: MousePointerClick,
   form: FileText,
+  chatbot: Bot,
 };
 
 /** Ngày theo giờ Việt Nam dạng YYYY-MM-DD */

@@ -3,7 +3,7 @@
 // Gửi song song: (1) về database của web → xem ở Admin > Thống kê; (2) Google Analytics (nếu có).
 import { gaEvent } from "@/lib/Gtag";
 
-export type LeadType = "call" | "zalo" | "messenger" | "email" | "quote" | "form";
+export type LeadType = "call" | "zalo" | "messenger" | "email" | "quote" | "form" | "chatbot";
 
 export const LEAD_TYPES: Record<LeadType, string> = {
   call: "Gọi điện",
@@ -12,6 +12,7 @@ export const LEAD_TYPES: Record<LeadType, string> = {
   email: "Gửi email",
   quote: "Bấm Báo giá / Liên hệ",
   form: "Gửi form liên hệ",
+  chatbot: "Để lại SĐT qua chatbot",
 };
 
 let last = { key: "", at: 0 };
