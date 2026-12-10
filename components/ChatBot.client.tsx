@@ -80,8 +80,10 @@ function Rich({ text }: { text: string }) {
 
 const BotIcon = ({ className = "" }: { className?: string }) => (
   <svg className={className} width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-    <path d="M21 12a8.5 8.5 0 0 1-12.4 7.6L3 21l1.5-5A8.5 8.5 0 1 1 21 12z" />
-    <path d="M8.5 11h.01M12 11h.01M15.5 11h.01" strokeWidth="2.6" />
+    {/* Biểu tượng AI: ngôi sao lớn + 2 ngôi sao nhỏ */}
+    <path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9z" />
+    <path d="M19 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z" strokeWidth="1.5" />
+    <path d="M5 2.5l.6 1.4 1.4.6-1.4.6L5 6.5l-.6-1.4L3 4.5l1.4-.6z" strokeWidth="1.5" />
   </svg>
 );
 

@@ -24,7 +24,7 @@ export default function CallCTA() {
           <PhoneIcon />
         </span>
         <span className="flex flex-col leading-tight">
-          <span className="text-[11px] text-[var(--color-muted)]">Hotline kỹ thuật</span>
+          <span className="text-[11px] text-[var(--color-muted)]">Hotline tư vấn</span>
           <span className="text-[15px] font-semibold tracking-wide">{SITE.phoneDisplay}</span>
         </span>
       </a>
