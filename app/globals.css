@@ -10,12 +10,12 @@ html, body {
 
 /* ===== SELECTION ===== */
 ::selection {
-  background: var(--color-primary);
-  color: #fff;
+  background: #EBDDBF;
+  color: #111;
 }
 ::-moz-selection {
-  background: var(--color-primary);
-  color: #fff;
+  background: #EBDDBF;
+  color: #111;
 }
 
 /* ===== TYPOGRAPHY ===== */
@@ -35,7 +35,7 @@ h1, h2, h3 {
 @layer components {
 /* Nhãn nhỏ viết hoa giãn chữ (VD: "SẢN PHẨM", "VỀ CHÚNG TÔI") */
 .eyebrow {
-  @apply text-[13px] font-semibold uppercase tracking-[0.18em] text-[var(--color-primary)];
+  @apply text-[13px] font-semibold uppercase tracking-[0.18em] text-[var(--color-brass)];
 }
 /* Tiêu đề lớn kiểu tối giản, chữ khít */
 .display-xl {
@@ -55,6 +55,9 @@ h1, h2, h3 {
 }
 .btn-pill-dark {
   @apply btn-pill bg-[var(--color-ink)] text-white hover:bg-black;
+}
+.btn-pill-light {
+  @apply btn-pill border border-[var(--color-line)] bg-white text-[var(--color-ink)] font-medium hover:border-[var(--color-ink)];
 }
 .btn-pill-outline {
   @apply btn-pill border border-[var(--color-ink)] text-[var(--color-ink)] font-medium hover:bg-[var(--color-ink)] hover:text-white;
@@ -111,7 +114,7 @@ h1, h2, h3 {
   text-transform: uppercase;
   font-weight: 700;
   letter-spacing: 0.5px;
-  color: var(--color-primary); /* đổi từ đỏ -> industrial */
+  color: var(--color-ink);
 }
 
 /* nếu bạn VẪN muốn giữ đỏ thì bật lại dòng dưới */
@@ -153,15 +156,15 @@ h1, h2, h3 {
 
 /* ===== FOOTER SELECTION ===== */
 footer *::selection {
-  background: var(--color-accent);
-  color: #fff;
+  background: #EBDDBF;
+  color: #111;
 }
 footer *::-moz-selection {
-  background: var(--color-accent);
-  color: #fff;
+  background: #EBDDBF;
+  color: #111;
 }
 .prose h2 {
-  border-left: 4px solid var(--color-primary);
+  border-left: 4px solid var(--color-accent);
   padding-left: 10px;
   font-size: 22px;
   font-weight: 600;
@@ -247,11 +250,12 @@ footer *::-moz-selection {
   margin: 24px auto;
 }
 :root {
-  /* Giao diện mới "cao cấp tối giản": xanh ngọc của logo, trầm lại cho dễ đọc */
-  --color-primary: #0A7282;       /* xanh ngọc đậm (từ màu logo) – nút, nhãn, điểm nhấn */
-  --color-primary-dark: #075A66;  /* khi rê chuột */
-  --color-accent: #D9A400;        /* vàng trầm (từ màu logo) – chỉ dùng chi tiết nhỏ */
-  --color-secondary: #075A66;     /* dùng cho button phụ */
+  /* Giao diện "đen + đồng thau": tối giản, cao cấp trên nền kem */
+  --color-primary: #161616;       /* đen than – nút chính, khối nhấn */
+  --color-primary-dark: #2E2E2E;  /* khi rê chuột */
+  --color-accent: #A9823A;        /* đồng thau – chấm, viền, icon nhỏ */
+  --color-brass: #8A6A2C;         /* đồng thau đậm – chữ nhãn, link (đủ tương phản trên nền kem) */
+  --color-secondary: #2E2E2E;     /* dùng cho button phụ */
   --color-bg: #F6F4EF;            /* nền kem ấm */
   --color-sand: #EAE6DD;          /* nền khung ảnh sản phẩm */
   --color-ink: #111111;           /* chữ chính, khối đen */

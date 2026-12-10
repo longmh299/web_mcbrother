@@ -112,7 +112,7 @@ export default function ContentRenderer({ html }: Props) {
                 : 'nofollow noopener noreferrer'
             }
             className="
-              text-[var(--color-primary)]
+              text-[var(--color-brass)]
               underline
               hover:text-[var(--color-primary-dark)]
               transition

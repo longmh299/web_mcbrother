@@ -298,7 +298,7 @@ export default async function NewsDetailPage({
                   <li key={h.id}>
                     <a
                       href={`#${h.id}`}
-                      className="text-gray-600 hover:text-[var(--color-primary)] transition"
+                      className="text-gray-600 hover:text-[var(--color-brass)] transition"
                     >
                       {h.text}
                     </a>
@@ -366,7 +366,7 @@ export default async function NewsDetailPage({
                             {fmtDate(r.createdAt)}
                           </div>
 
-                          <div className="font-semibold line-clamp-2 group-hover:text-[var(--color-primary)]">
+                          <div className="font-semibold line-clamp-2 group-hover:text-[var(--color-brass)]">
                             {r.title}
                           </div>
                         </div>
@@ -395,7 +395,7 @@ export default async function NewsDetailPage({
                     <li key={h.id}>
                       <a
                         href={`#${h.id}`}
-                        className="text-gray-600 hover:text-[var(--color-primary)] transition"
+                        className="text-gray-600 hover:text-[var(--color-brass)] transition"
                       >
                         {h.text}
                       </a>

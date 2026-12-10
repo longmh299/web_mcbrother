@@ -203,7 +203,7 @@ export default async function CategoryPage(
               className="group relative flex min-h-[300px] flex-col justify-between p-6 md:min-h-[440px] md:p-10"
             >
               <div className="relative z-10 max-w-[70%]">
-                <div className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[var(--color-primary)]">
+                <div className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[var(--color-brass)]">
                   Máy tiêu biểu
                 </div>
                 <div className="mt-2 font-display text-[clamp(20px,2.2vw,30px)] font-semibold leading-[1.15] tracking-[-0.025em] [text-wrap:balance]">
@@ -224,7 +224,7 @@ export default async function CategoryPage(
                 />
               </div>
 
-              <span className="relative z-10 mt-4 text-[15px] font-medium group-hover:text-[var(--color-primary)]">
+              <span className="relative z-10 mt-4 text-[15px] font-medium group-hover:text-[var(--color-brass)]">
                 Xem chi tiết →
               </span>
             </Link>
@@ -249,10 +249,10 @@ export default async function CategoryPage(
                         <div className="relative h-20 w-20 shrink-0 rounded-2xl bg-white md:h-24 md:w-24">
                           <Image src={p.coverImage as string} alt={p.name} fill sizes="96px" className={`${imgCls} p-1.5`} />
                         </div>
-                        <span className="line-clamp-2 flex-1 text-[15px] font-medium leading-snug group-hover:text-[var(--color-primary)]">
+                        <span className="line-clamp-2 flex-1 text-[15px] font-medium leading-snug group-hover:text-[var(--color-brass)]">
                           {p.name}
                         </span>
-                        <span aria-hidden className="text-[var(--color-muted)] transition group-hover:translate-x-1 group-hover:text-[var(--color-primary)]">
+                        <span aria-hidden className="text-[var(--color-muted)] transition group-hover:translate-x-1 group-hover:text-[var(--color-brass)]">
                           →
                         </span>
                       </Link>

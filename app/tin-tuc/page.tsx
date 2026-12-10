@@ -262,10 +262,10 @@ export default async function NewsPage({
                   ) : null}
                 </div>
                 <div className="space-y-4">
-                  <div className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[var(--color-primary)]">
+                  <div className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[var(--color-brass)]">
                     Mới nhất{featured.category?.name ? ` · ${featured.category.name}` : ""}
                   </div>
-                  <h2 className="display-lg text-[clamp(28px,3.2vw,44px)] group-hover:text-[var(--color-primary)]">
+                  <h2 className="display-lg text-[clamp(28px,3.2vw,44px)] group-hover:text-[var(--color-brass)]">
                     {featured.title}
                   </h2>
                   {featured.excerpt && (
@@ -291,10 +291,10 @@ export default async function NewsPage({
                         />
                       ) : null}
                     </div>
-                    <div className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[var(--color-primary)]">
+                    <div className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[var(--color-brass)]">
                       {n.category?.name || "Tin tức"}
                     </div>
-                    <h3 className="line-clamp-2 font-display text-[23px] font-semibold leading-[1.2] tracking-[-0.025em] group-hover:text-[var(--color-primary)]">
+                    <h3 className="line-clamp-2 font-display text-[23px] font-semibold leading-[1.2] tracking-[-0.025em] group-hover:text-[var(--color-brass)]">
                       {n.title}
                     </h3>
                     {n.excerpt && (

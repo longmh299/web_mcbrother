@@ -362,7 +362,7 @@ export default async function ProductDetailPage(
             ) : (
               // Chưa có giá (giá = 0): không hiện chữ "Liên hệ" cỡ lớn, thay bằng lời mời báo giá
               <div className="flex items-center gap-3">
-                <span className="h-2 w-2 shrink-0 rounded-full bg-[var(--color-primary)]" />
+                <span className="h-2 w-2 shrink-0 rounded-full bg-[var(--color-accent)]" />
                 <span className="text-[15px] leading-snug text-[var(--color-muted)]">
                   Báo giá theo cấu hình, <strong className="font-semibold text-[var(--color-ink)]">phản hồi trong ngày</strong>
                 </span>
@@ -380,7 +380,7 @@ export default async function ProductDetailPage(
                 <span className="sm:hidden">Gọi ngay</span>
                 <span className="hidden sm:inline">Gọi {SITE.phoneDisplay}</span>
               </a>
-              <a href={ZALO_URL} target="_blank" rel="noopener" className="btn-pill-dark font-medium">
+              <a href={ZALO_URL} target="_blank" rel="noopener" className="btn-pill-light">
                 Nhắn Zalo
               </a>
             </div>
@@ -556,11 +556,11 @@ export default async function ProductDetailPage(
                       className="max-h-full max-w-full object-contain mix-blend-multiply transition duration-700 group-hover:scale-[1.04]"
                     />
                   </div>
-                  <h3 className="mt-4 line-clamp-2 font-display text-[19px] font-semibold leading-[1.2] tracking-[-0.02em] group-hover:text-[var(--color-primary)]">
+                  <h3 className="mt-4 line-clamp-2 font-display text-[19px] font-semibold leading-[1.2] tracking-[-0.02em] group-hover:text-[var(--color-brass)]">
                     {rp.name}
                   </h3>
                   {line && <p className="mt-1.5 line-clamp-1 text-[14px] text-[var(--color-muted)]">{line}</p>}
-                  <div className="mt-3 border-t border-[var(--color-line)] pt-3 text-[15px] font-semibold text-[var(--color-primary)]">
+                  <div className="mt-3 border-t border-[var(--color-line)] pt-3 text-[15px] font-semibold text-[var(--color-brass)]">
                     {hasPrice(rp.price) ? formatPrice(rp.price) : "Liên hệ báo giá"}
                   </div>
                 </Link>

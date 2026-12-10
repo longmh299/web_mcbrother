@@ -45,11 +45,11 @@ export default function CategoryMegaMenu({
 
   const itemCls = (active: boolean) =>
     `group flex items-center justify-between gap-4 border-b border-[var(--color-line)] py-4 font-display text-[19px] font-semibold tracking-[-0.015em] transition ${
-      active ? "text-[var(--color-primary)]" : "text-[var(--color-ink)] hover:text-[var(--color-primary)]"
+      active ? "text-[var(--color-brass)]" : "text-[var(--color-ink)] hover:text-[var(--color-brass)]"
     }`;
 
   const arrow = (
-    <span aria-hidden className="text-[18px] text-[var(--color-muted)] transition group-hover:translate-x-1 group-hover:text-[var(--color-primary)]">
+    <span aria-hidden className="text-[18px] text-[var(--color-muted)] transition group-hover:translate-x-1 group-hover:text-[var(--color-brass)]">
       →
     </span>
   );

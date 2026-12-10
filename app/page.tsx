@@ -215,7 +215,7 @@ export default async function HomePage() {
                 <Link
                   key={c.id}
                   href={`/${c.slug}`}
-                  className="rounded-full border border-[var(--color-line)] bg-white px-4 py-2 text-[14px] text-[var(--color-ink)] transition hover:border-[var(--color-primary)] hover:text-[var(--color-primary)]"
+                  className="rounded-full border border-[var(--color-line)] bg-white px-4 py-2 text-[14px] text-[var(--color-ink)] transition hover:border-[var(--color-primary)] hover:text-[var(--color-brass)]"
                 >
                   {c.name}
                 </Link>
@@ -264,7 +264,7 @@ export default async function HomePage() {
               )}
               <div className="mt-2 w-full border-t border-[var(--color-line)] pt-5">
                 <span className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[var(--color-muted)]">Giá</span>
-                <div className="mt-1 font-display text-[clamp(22px,2.2vw,30px)] font-semibold tracking-[-0.02em] text-[var(--color-primary)]">
+                <div className="mt-1 font-display text-[clamp(22px,2.2vw,30px)] font-semibold tracking-[-0.02em] text-[var(--color-brass)]">
                   {hasPrice(hero.price) ? formatPrice(hero.price) : "Liên hệ báo giá"}
                 </div>
               </div>
@@ -408,10 +408,10 @@ export default async function HomePage() {
                     className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]"
                   />
                 </div>
-                <div className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[var(--color-primary)]">
+                <div className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[var(--color-brass)]">
                   {post.category?.name || "Tin tức"} · {new Date(post.createdAt).toLocaleDateString("vi-VN")}
                 </div>
-                <h3 className="line-clamp-2 font-display text-[24px] font-semibold leading-[1.2] tracking-[-0.025em] group-hover:text-[var(--color-primary)]">
+                <h3 className="line-clamp-2 font-display text-[24px] font-semibold leading-[1.2] tracking-[-0.025em] group-hover:text-[var(--color-brass)]">
                   {post.title}
                 </h3>
                 {post.excerpt && (

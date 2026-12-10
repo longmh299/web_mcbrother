@@ -140,14 +140,14 @@ export default async function Footer() {
               {categories.length > 0 ? (
                 categories.map((c) => (
                   <li key={c.id}>
-                    <Link href={`/${c.slug}`} className="hover:text-[var(--color-primary)]">
+                    <Link href={`/${c.slug}`} className="hover:text-[var(--color-brass)]">
                       {niceName(c.name)}
                     </Link>
                   </li>
                 ))
               ) : (
                 <li>
-                  <Link href="/san-pham" className="hover:text-[var(--color-primary)]">
+                  <Link href="/san-pham" className="hover:text-[var(--color-brass)]">
                     Tất cả sản phẩm
                   </Link>
                 </li>
@@ -161,10 +161,10 @@ export default async function Footer() {
               Công ty
             </h4>
             <ul className="space-y-2.5 text-[15px]">
-              <li><Link href="/gioi-thieu" className="hover:text-[var(--color-primary)]">Về chúng tôi</Link></li>
-              <li><Link href="/tin-tuc" className="hover:text-[var(--color-primary)]">Kiến thức</Link></li>
-              <li><Link href="/chinh-sach-bao-hanh-giao-hang" className="hover:text-[var(--color-primary)]">Bảo hành & giao hàng</Link></li>
-              <li><Link href="/lien-he" className="hover:text-[var(--color-primary)]">Liên hệ</Link></li>
+              <li><Link href="/gioi-thieu" className="hover:text-[var(--color-brass)]">Về chúng tôi</Link></li>
+              <li><Link href="/tin-tuc" className="hover:text-[var(--color-brass)]">Kiến thức</Link></li>
+              <li><Link href="/chinh-sach-bao-hanh-giao-hang" className="hover:text-[var(--color-brass)]">Bảo hành & giao hàng</Link></li>
+              <li><Link href="/lien-he" className="hover:text-[var(--color-brass)]">Liên hệ</Link></li>
             </ul>
           </div>
 
@@ -175,12 +175,12 @@ export default async function Footer() {
             </h4>
             <p className="leading-normal text-[var(--color-muted)]">{SITE.address}</p>
             <p>
-              <a href={`tel:${SITE.phone}`} className="font-display text-[22px] font-semibold tracking-[-0.02em] hover:text-[var(--color-primary)]">
+              <a href={`tel:${SITE.phone}`} className="font-display text-[22px] font-semibold tracking-[-0.02em] hover:text-[var(--color-brass)]">
                 {SITE.phoneDisplay}
               </a>
             </p>
             <p>
-              <a href={`mailto:${SITE.email}`} className="hover:text-[var(--color-primary)]">
+              <a href={`mailto:${SITE.email}`} className="hover:text-[var(--color-brass)]">
                 {SITE.email}
               </a>
             </p>

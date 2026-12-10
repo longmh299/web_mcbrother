@@ -194,7 +194,7 @@ export default function AboutPage() {
         <div className="grid border-t border-[var(--color-line)] sm:grid-cols-2 lg:grid-cols-4">
           {FIELDS.map((f) => (
             <div key={f.title} className="space-y-3 py-8 pr-8">
-              <f.icon className="h-6 w-6 text-[var(--color-primary)]" />
+              <f.icon className="h-6 w-6 text-[var(--color-brass)]" />
               <h3 className="font-display text-[24px] font-semibold tracking-[-0.02em]">{f.title}</h3>
               <p className="text-[15px] leading-relaxed text-[var(--color-muted)]">{f.desc}</p>
             </div>
@@ -236,7 +236,7 @@ export default function AboutPage() {
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {COMMITMENTS.map((c) => (
             <div key={c.title} className="space-y-3 rounded-[24px] bg-white p-7">
-              <c.icon className="h-6 w-6 text-[var(--color-primary)]" />
+              <c.icon className="h-6 w-6 text-[var(--color-brass)]" />
               <h3 className="font-display text-[20px] font-semibold tracking-[-0.015em]">{c.title}</h3>
               <p className="text-[15px] leading-relaxed text-[var(--color-muted)]">{c.desc}</p>
             </div>
@@ -258,7 +258,7 @@ export default function AboutPage() {
             <div key={row.label} className="grid grid-cols-[38%_1fr] gap-4 border-b border-[var(--color-line)] py-4">
               <dt className="text-[var(--color-muted)]">{row.label}</dt>
               {row.href ? (
-                <dd><a href={row.href} className="font-semibold hover:text-[var(--color-primary)]">{row.value}</a></dd>
+                <dd><a href={row.href} className="font-semibold hover:text-[var(--color-brass)]">{row.value}</a></dd>
               ) : (
                 <dd className="font-semibold">{row.value}</dd>
               )}

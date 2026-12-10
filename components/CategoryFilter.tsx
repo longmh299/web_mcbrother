@@ -48,7 +48,7 @@ export default function CategoryFilter({ categories }: { categories: Cat[] }) {
             className={`px-4 py-1.5 rounded-full text-sm whitespace-nowrap border transition
               ${pathname === "/san-pham"
                ? "bg-[var(--color-primary)] text-white border-[var(--color-primary)] shadow-sm"
-                    : "bg-white text-gray-700 border-gray-200 hover:border-[var(--color-primary)] hover:text-[var(--color-primary)]"
+                    : "bg-white text-gray-700 border-gray-200 hover:border-[var(--color-primary)] hover:text-[var(--color-brass)]"
               }`}
           >
             Tất cả
@@ -64,7 +64,7 @@ export default function CategoryFilter({ categories }: { categories: Cat[] }) {
                 className={`px-4 py-1.5 rounded-full text-sm whitespace-nowrap border transition
   ${active
                     ? "bg-[var(--color-primary)] text-white border-[var(--color-primary)] shadow-sm"
-                    : "bg-white text-gray-700 border-gray-200 hover:border-[var(--color-primary)] hover:text-[var(--color-primary)]"
+                    : "bg-white text-gray-700 border-gray-200 hover:border-[var(--color-primary)] hover:text-[var(--color-brass)]"
                   }`}
               >
                 {cat.name}
