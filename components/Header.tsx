@@ -106,8 +106,8 @@ export default function Header({ categories = [] }: { categories: Cat[] }) {
                               href={`/${c.slug}`}
                               onMouseEnter={() => setActiveTab(c.id)}
                               className={`block px-8 py-3 text-[15px] transition ${activeTab === c.id
-                                ? "font-semibold text-[var(--color-primary)]"
-                                : "text-[var(--color-ink)] hover:text-[var(--color-primary)]"
+                                ? "font-semibold text-[var(--color-brass)]"
+                                : "text-[var(--color-ink)] hover:text-[var(--color-brass)]"
                                 }`}
                             >
                               {c.name}
@@ -122,7 +122,7 @@ export default function Header({ categories = [] }: { categories: Cat[] }) {
                               <div key={sub.id} className="mb-10">
                                 <Link
                                   href={`/${sub.slug}`}
-                                  className="font-display text-[20px] font-semibold tracking-[-0.02em] text-[var(--color-ink)] hover:text-[var(--color-primary)]"
+                                  className="font-display text-[20px] font-semibold tracking-[-0.02em] text-[var(--color-ink)] hover:text-[var(--color-brass)]"
                                 >
                                   {sub.name}
                                 </Link>
@@ -140,7 +140,7 @@ export default function Header({ categories = [] }: { categories: Cat[] }) {
                                             className="object-cover transition duration-500 group-hover/item:scale-105"
                                           />
                                         </div>
-                                        <div className="mt-2.5 line-clamp-2 text-[14px] text-[var(--color-ink)] group-hover/item:text-[var(--color-primary)]">
+                                        <div className="mt-2.5 line-clamp-2 text-[14px] text-[var(--color-ink)] group-hover/item:text-[var(--color-brass)]">
                                           {child.name}
                                         </div>
                                       </Link>
@@ -172,7 +172,7 @@ export default function Header({ categories = [] }: { categories: Cat[] }) {
           <HeaderSearch />
           <a
             href={`tel:${SITE.phone}`}
-            className="text-[15px] font-semibold text-[var(--color-ink)] hover:text-[var(--color-primary)]"
+            className="text-[15px] font-semibold text-[var(--color-ink)] hover:text-[var(--color-brass)]"
           >
             {SITE.phoneDisplay}
           </a>

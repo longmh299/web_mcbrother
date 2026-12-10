@@ -18,12 +18,15 @@ export default function CallCTA() {
       <a
         href={`tel:${SITE.phone}`}
         aria-label={`Gọi hotline ${SITE.phoneDisplay}`}
-        className="fixed bottom-5 left-6 z-50 hidden h-[52px] items-center gap-2.5 rounded-full bg-[var(--color-primary)] pl-1.5 pr-5 text-white shadow-[0_10px_30px_rgba(0,0,0,0.18)] transition hover:bg-[var(--color-primary-dark)] md:flex"
+        className="fixed bottom-5 left-6 z-50 hidden h-[54px] items-center gap-3 rounded-full border border-[var(--color-line)] bg-white/95 pl-1.5 pr-5 text-[var(--color-ink)] shadow-[0_2px_6px_rgba(0,0,0,0.06),0_8px_20px_rgba(0,0,0,0.06)] backdrop-blur transition hover:border-[var(--color-ink)] md:flex"
       >
-        <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/15">
+        <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--color-ink)] text-white">
           <PhoneIcon />
         </span>
-        <span className="text-[15px] font-semibold tracking-wide">{SITE.phoneDisplay}</span>
+        <span className="flex flex-col leading-tight">
+          <span className="text-[11px] text-[var(--color-muted)]">Hotline kỹ thuật</span>
+          <span className="text-[15px] font-semibold tracking-wide">{SITE.phoneDisplay}</span>
+        </span>
       </a>
 
       {/* ===== ĐIỆN THOẠI: 2 nút tròn xếp dọc ở góc phải (Gọi / Zalo) ===== */}
@@ -36,7 +39,7 @@ export default function CallCTA() {
           target="_blank"
           rel="noopener"
           aria-label="Nhắn Zalo"
-          className="flex h-[52px] w-[52px] items-center justify-center rounded-full border border-[var(--color-line)] bg-white shadow-[0_8px_24px_rgba(0,0,0,0.18)]"
+          className="flex h-[52px] w-[52px] items-center justify-center rounded-full border border-[var(--color-line)] bg-white shadow-[0_2px_6px_rgba(0,0,0,0.06),0_8px_20px_rgba(0,0,0,0.06)]"
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/images/zalo-logo.png" alt="" width={30} height={30} className="h-[30px] w-[30px] object-contain" />
@@ -44,9 +47,8 @@ export default function CallCTA() {
         <a
           href={`tel:${SITE.phone}`}
           aria-label={`Gọi hotline ${SITE.phoneDisplay}`}
-          className="relative flex h-[52px] w-[52px] items-center justify-center rounded-full bg-[var(--color-primary)] text-white shadow-[0_8px_24px_rgba(0,0,0,0.18)]"
+          className="relative flex h-[52px] w-[52px] items-center justify-center rounded-full bg-[var(--color-ink)] text-white shadow-[0_2px_6px_rgba(0,0,0,0.08),0_8px_20px_rgba(0,0,0,0.10)]"
         >
-          <span className="absolute inset-0 animate-ping rounded-full bg-[var(--color-primary)] opacity-30" />
           <span className="relative">
             <PhoneIcon size={22} />
           </span>

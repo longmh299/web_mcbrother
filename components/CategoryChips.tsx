@@ -36,7 +36,7 @@ export default function CategoryChips({
                 ${
                   active
                     ? "bg-[var(--color-primary)] text-white border-[var(--color-primary)]"
-                    : "bg-white text-gray-700 border-gray-200 hover:border-[var(--color-primary)] hover:text-[var(--color-primary)]"
+                    : "bg-white text-gray-700 border-gray-200 hover:border-[var(--color-primary)] hover:text-[var(--color-brass)]"
                 }`}
             >
               {cat.name}

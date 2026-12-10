@@ -136,7 +136,7 @@ export default function HeaderSearch() {
                       type="button"
                       onMouseEnter={() => setActive(i)}
                       onClick={() => router.push(`/san-pham/${it.slug}`)}
-                      className={`block w-full px-5 py-3 text-left text-[15px] transition ${i === active ? "bg-[var(--color-sand)] text-[var(--color-primary)]" : "text-[var(--color-ink)]"}`}
+                      className={`block w-full px-5 py-3 text-left text-[15px] transition ${i === active ? "bg-[var(--color-sand)] text-[var(--color-brass)]" : "text-[var(--color-ink)]"}`}
                     >
                       {it.name}
                     </button>

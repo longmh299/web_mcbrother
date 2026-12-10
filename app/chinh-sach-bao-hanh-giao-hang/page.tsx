@@ -68,7 +68,7 @@ function PolicyGrid({ items }: { items: typeof WARRANTY }) {
           key={it.title}
           className="bg-white border border-gray-200 rounded-xl p-5"
         >
-          <it.icon className="w-6 h-6 text-[var(--color-primary)] mb-3" />
+          <it.icon className="w-6 h-6 text-[var(--color-brass)] mb-3" />
           <h3 className="font-semibold text-slate-800 mb-1">{it.title}</h3>
           <p className="text-sm text-gray-600 leading-relaxed">{it.desc}</p>
         </div>
@@ -105,20 +105,20 @@ export default function WarrantyShippingPolicyPage() {
       </section>
 
       <div className="p-5 rounded-xl bg-gray-50 border border-gray-200 text-sm text-gray-600 flex items-start gap-2">
-        <PhoneCall className="w-4 h-4 mt-0.5 shrink-0 text-[var(--color-primary)]" />
+        <PhoneCall className="w-4 h-4 mt-0.5 shrink-0 text-[var(--color-brass)]" />
         <p>
           Thời gian bảo hành cụ thể theo từng sản phẩm được ghi rõ trong báo
           giá / hợp đồng. Mọi thắc mắc vui lòng liên hệ hotline{" "}
           <a
             href={`tel:${SITE.phone}`}
-            className="font-semibold text-[var(--color-primary)]"
+            className="font-semibold text-[var(--color-brass)]"
           >
             {SITE.phoneDisplay}
           </a>{" "}
           hoặc email{" "}
           <a
             href={`mailto:${SITE.email}`}
-            className="font-semibold text-[var(--color-primary)]"
+            className="font-semibold text-[var(--color-brass)]"
           >
             {SITE.email}
           </a>

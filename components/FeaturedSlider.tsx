@@ -70,7 +70,7 @@ function ProductSlide({ p }: { p: Item }) {
       <div className="flex flex-1 flex-col pt-4">
         <Link
           href={`/san-pham/${p.slug}`}
-          className="line-clamp-2 font-display text-[19px] font-semibold leading-[1.2] tracking-[-0.02em] text-[var(--color-ink)] hover:text-[var(--color-primary)]"
+          className="line-clamp-2 font-display text-[19px] font-semibold leading-[1.2] tracking-[-0.02em] text-[var(--color-ink)] hover:text-[var(--color-brass)]"
           draggable={false}
         >
           {p.name}
@@ -81,10 +81,10 @@ function ProductSlide({ p }: { p: Item }) {
         {firstLine && <p className="mt-1.5 line-clamp-1 text-[14px] text-[var(--color-muted)]">{firstLine}</p>}
         <div className="min-h-4 flex-1" />
         <div className="flex items-center justify-between gap-3 border-t border-[var(--color-line)] pt-3.5">
-          <span className={`text-[15px] font-semibold ${hasPrice(p.price) ? "text-[var(--color-ink)]" : "text-[var(--color-primary)]"}`}>
+          <span className={`text-[15px] font-semibold ${hasPrice(p.price) ? "text-[var(--color-ink)]" : "text-[var(--color-brass)]"}`}>
             {hasPrice(p.price) ? formatPrice(p.price) : "Liên hệ báo giá"}
           </span>
-          <Link href={`/san-pham/${p.slug}`} className="text-[14px] font-medium hover:text-[var(--color-primary)]" draggable={false}>
+          <Link href={`/san-pham/${p.slug}`} className="text-[14px] font-medium hover:text-[var(--color-brass)]" draggable={false}>
             Chi tiết →
           </Link>
         </div>

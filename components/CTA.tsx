@@ -43,7 +43,7 @@ export default function CTA({
       target="_blank"
       rel="noopener"
       aria-label="Tư vấn qua Zalo"
-      className={`fixed z-50 ${sideCls} hidden items-center gap-2.5 md:flex rounded-full bg-[var(--color-ink)] px-5 text-[15px] font-medium text-white shadow-[0_10px_30px_rgba(0,0,0,0.18)] transition-[bottom,transform] duration-200 hover:-translate-y-0.5`}
+      className={`fixed z-50 ${sideCls} hidden items-center gap-2.5 md:flex rounded-full border border-[var(--color-line)] bg-white/95 px-5 text-[15px] font-medium text-[var(--color-ink)] shadow-[0_2px_6px_rgba(0,0,0,0.06),0_8px_20px_rgba(0,0,0,0.06)] backdrop-blur hover:border-[var(--color-ink)] transition-[bottom,transform] duration-200 hover:-translate-y-0.5`}
       style={{ height: size, bottom: `calc(${20 + lift}px + env(safe-area-inset-bottom))` }}
     >
       <span className="relative flex h-2.5 w-2.5">

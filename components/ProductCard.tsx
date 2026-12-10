@@ -62,13 +62,13 @@ export default function ProductCard({ p }: { p: ProductCardData }) {
       {/* NỘI DUNG */}
       <div className="flex flex-1 flex-col pt-4">
         {p.category && (
-          <div className="mb-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--color-primary)]">
+          <div className="mb-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--color-brass)]">
             {p.category.name}
           </div>
         )}
 
         <h2 className="font-display text-[19px] font-semibold leading-[1.2] tracking-[-0.02em] text-[var(--color-ink)]">
-          <Link href={`/san-pham/${p.slug}`} className="line-clamp-2 hover:text-[var(--color-primary)]">
+          <Link href={`/san-pham/${p.slug}`} className="line-clamp-2 hover:text-[var(--color-brass)]">
             {p.name}
           </Link>
         </h2>
@@ -79,12 +79,17 @@ export default function ProductCard({ p }: { p: ProductCardData }) {
 
         <div className="flex-1 min-h-4" />
         <div className="flex items-center justify-between gap-3 border-t border-[var(--color-line)] pt-3.5">
-          <span className={`text-[15px] font-semibold ${hasPrice(p.price) ? "text-[var(--color-ink)]" : "text-[var(--color-primary)]"}`}>
-            {hasPrice(p.price) ? formatPrice(p.price) : "Liên hệ báo giá"}
-          </span>
+          {hasPrice(p.price) ? (
+            <span className="text-[15px] font-semibold text-[var(--color-ink)]">{formatPrice(p.price)}</span>
+          ) : (
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--color-sand)] px-3 py-1 text-[13px] font-medium text-[var(--color-ink)]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[var(--color-accent)]" />
+              Liên hệ báo giá
+            </span>
+          )}
           <Link
             href={`/san-pham/${p.slug}`}
-            className="text-[14px] font-medium text-[var(--color-ink)] hover:text-[var(--color-primary)]"
+            className="text-[14px] font-medium text-[var(--color-ink)] hover:text-[var(--color-brass)]"
           >
             Chi tiết →
           </Link>

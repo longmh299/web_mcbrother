@@ -252,7 +252,7 @@ export default async function GlobalSearch({
                       <div className="text-[15px] font-bold text-gray-900">
                         {fmtVND(p.price)}
                       </div>
-                      <div className="text-sm md:text-[15px] font-medium text-gray-800 leading-snug line-clamp-2 group-hover:text-[var(--color-primary)] transition">
+                      <div className="text-sm md:text-[15px] font-medium text-gray-800 leading-snug line-clamp-2 group-hover:text-[var(--color-brass)] transition">
                         {p.name}
                       </div>
                       {p.short && (
@@ -307,7 +307,7 @@ export default async function GlobalSearch({
                       )}
                     </div>
                     <div className="p-3">
-                      <h3 className="font-semibold leading-snug group-hover:text-[var(--color-primary)] line-clamp-2">
+                      <h3 className="font-semibold leading-snug group-hover:text-[var(--color-brass)] line-clamp-2">
                         {a.title}
                       </h3>
                       {a.excerpt && (
@@ -358,7 +358,7 @@ export default async function GlobalSearch({
                     <div className="text-[15px] font-bold text-gray-900">
                       {fmtVND(p.price)}
                     </div>
-                    <div className="text-sm md:text-[15px] font-medium text-gray-800 leading-snug line-clamp-2 group-hover:text-[var(--color-primary)] transition">
+                    <div className="text-sm md:text-[15px] font-medium text-gray-800 leading-snug line-clamp-2 group-hover:text-[var(--color-brass)] transition">
                       {p.name}
                     </div>
                     {p.short && (
@@ -429,7 +429,7 @@ export default async function GlobalSearch({
                     )}
                   </div>
                   <div className="p-3">
-                    <h3 className="font-semibold leading-snug group-hover:text-[var(--color-primary)] line-clamp-2">
+                    <h3 className="font-semibold leading-snug group-hover:text-[var(--color-brass)] line-clamp-2">
                       {a.title}
                     </h3>
                     {a.excerpt && (

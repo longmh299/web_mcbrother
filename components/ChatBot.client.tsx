@@ -32,13 +32,13 @@ function inline(text: string, key: string): ReactNode[] {
       const href = m[2];
       if (href.startsWith("/")) {
         out.push(
-          <Link key={k} href={href} className="font-medium text-[var(--color-primary)] underline underline-offset-2">
+          <Link key={k} href={href} className="font-medium text-[var(--color-brass)] underline underline-offset-2">
             {m[1]}
           </Link>
         );
       } else if (/^https?:\/\//.test(href)) {
         out.push(
-          <a key={k} href={href} target="_blank" rel="noopener nofollow" className="font-medium text-[var(--color-primary)] underline underline-offset-2">
+          <a key={k} href={href} target="_blank" rel="noopener nofollow" className="font-medium text-[var(--color-brass)] underline underline-offset-2">
             {m[1]}
           </a>
         );
@@ -47,7 +47,7 @@ function inline(text: string, key: string): ReactNode[] {
       out.push(<strong key={k}>{m[3]}</strong>);
     } else if (m[4]) {
       out.push(
-        <a key={k} href={m[4]} target="_blank" rel="noopener nofollow" className="break-all text-[var(--color-primary)] underline">
+        <a key={k} href={m[4]} target="_blank" rel="noopener nofollow" className="break-all text-[var(--color-brass)] underline">
           {m[4]}
         </a>
       );
@@ -237,9 +237,9 @@ export default function ChatBot() {
             type="button"
             onClick={() => setOpen(true)}
             aria-label="Mở trợ lý tư vấn"
-            className="flex h-[52px] items-center gap-2 rounded-full bg-[var(--color-primary)] px-[14px] text-white shadow-[0_10px_30px_rgba(0,0,0,0.2)] transition hover:-translate-y-0.5 hover:bg-[var(--color-primary-dark)] md:px-5"
+            className="flex h-[52px] items-center gap-2.5 rounded-full bg-[var(--color-ink)] px-[14px] text-white shadow-[0_2px_6px_rgba(0,0,0,0.08),0_10px_24px_rgba(0,0,0,0.12)] transition hover:-translate-y-0.5 hover:bg-[var(--color-primary-dark)] md:px-5"
           >
-            <BotIcon />
+            <BotIcon className="text-[var(--color-accent)]" />
             <span className="hidden text-[15px] font-medium md:inline">Hỏi trợ lý tư vấn</span>
           </button>
         </div>
@@ -302,7 +302,7 @@ export default function ChatBot() {
                     key={c}
                     type="button"
                     onClick={() => send(c)}
-                    className="rounded-full border border-[var(--color-primary)]/40 bg-white px-3 py-1.5 text-[13px] text-[var(--color-primary)] hover:bg-[var(--color-primary)] hover:text-white"
+                    className="rounded-full border border-[var(--color-primary)]/40 bg-white px-3 py-1.5 text-[13px] text-[var(--color-brass)] hover:bg-[var(--color-primary)] hover:text-white"
                   >
                     {c}
                   </button>
@@ -348,7 +348,7 @@ export default function ChatBot() {
             </div>
             <p className="mt-1.5 px-1 text-[11px] leading-snug text-slate-500">
               Trợ lý AI có thể nhầm — giá & thông số được kỹ thuật xác nhận. Cần gấp:{" "}
-              <a href={`tel:${SITE.phone}`} className="font-medium text-[var(--color-primary)]">
+              <a href={`tel:${SITE.phone}`} className="font-medium text-[var(--color-brass)]">
                 {SITE.phoneDisplay}
               </a>
             </p>
