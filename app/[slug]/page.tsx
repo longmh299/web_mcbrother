@@ -10,9 +10,18 @@ import { redirect, notFound } from "next/navigation";
 import { sanitizeHtml } from "@/lib/sanitize";
 import Image from "next/image";
 import Link from "next/link";
+import { cache } from "react";
 export const runtime = "nodejs";
 // ISR: cache trang danh mục, làm mới tối đa sau 60 giây
 export const revalidate = 3600;
+
+// Dùng chung cho generateMetadata và trang: React cache() gộp 2 lần gọi
+// trong cùng một lượt render thành 1 truy vấn DB (trước đây truy vấn 2 lần).
+const getCategory = cache((slug: string) =>
+  prisma.category.findUnique({
+    where: { slug },
+  })
+);
 
 /* ================= SEO ================= */
 export async function generateMetadata(
@@ -20,9 +29,7 @@ export async function generateMetadata(
 ): Promise<Metadata> {
   const { slug } = await params;
 
-  const c = await prisma.category.findUnique({
-    where: { slug },
-  });
+  const c = await getCategory(slug);
 
   if (!c) return {};
 
@@ -58,9 +65,7 @@ export default async function CategoryPage(
 ) {
   const { slug } = await params;
 
-  const c = await prisma.category.findUnique({
-    where: { slug },
-  });
+  const c = await getCategory(slug);
 
   if (!c) {
     const r = await prisma.slugRedirect.findUnique({

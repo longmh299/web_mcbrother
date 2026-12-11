@@ -25,34 +25,44 @@ const SAMPLE_PER_CATEGORY = 4;
 
 /* ================= DATA ================= */
 
+// Chỉ 2 truy vấn cho cả trang (trước đây: 1 truy vấn danh mục + 1 truy vấn sản phẩm
+// cho MỖI danh mục → ~40 truy vấn mỗi lần làm mới cache). Số sản phẩm ít (~100) và chỉ
+// lấy vài cột ngắn, nên lấy một lần rồi chia theo danh mục ngay trong code.
 async function getCategoriesWithSamples() {
-  const categories = await prisma.category.findMany({
-    orderBy: { order: "asc" },
-    select: { id: true, name: true, slug: true },
-  });
+  const [categories, products] = await Promise.all([
+    prisma.category.findMany({
+      orderBy: { order: "asc" },
+      select: { id: true, name: true, slug: true },
+    }),
+    prisma.product.findMany({
+      where: { published: true, categoryId: { not: null } },
+      orderBy: [{ isFeatured: "desc" }, { createdAt: "desc" }],
+      select: {
+        id: true,
+        slug: true,
+        name: true,
+        coverImage: true,
+        price: true,
+        short: true,
+        categoryId: true,
+      },
+    }),
+  ]);
 
-  const withProducts = await Promise.all(
-    categories.map(async (cat) => {
-      const items = await prisma.product.findMany({
-        where: { categoryId: cat.id, published: true },
-        orderBy: [{ isFeatured: "desc" }, { createdAt: "desc" }],
-        take: SAMPLE_PER_CATEGORY,
-        select: {
-          id: true,
-          slug: true,
-          name: true,
-          coverImage: true,
-          price: true,
-          short: true,
-        },
-      });
-
-      return { ...cat, items };
-    })
-  );
+  // Sản phẩm đã sắp xếp sẵn (nổi bật trước, mới trước) → lấy 4 cái đầu của mỗi danh mục
+  type Item = Omit<(typeof products)[number], "categoryId">;
+  const byCategory = new Map<number, Item[]>();
+  for (const { categoryId, ...item } of products) {
+    if (categoryId == null) continue;
+    const list = byCategory.get(categoryId) ?? [];
+    if (list.length < SAMPLE_PER_CATEGORY) list.push(item);
+    byCategory.set(categoryId, list);
+  }
 
   // chỉ giữ danh mục có ít nhất 1 sản phẩm
-  return withProducts.filter((c) => c.items.length > 0);
+  return categories
+    .map((cat) => ({ ...cat, items: byCategory.get(cat.id) ?? [] }))
+    .filter((c) => c.items.length > 0);
 }
 
 /* ================= PAGE ================= */

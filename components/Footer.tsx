@@ -1,6 +1,8 @@
 // components/Footer.tsx
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
+import { unstable_cache } from "next/cache";
+import { NAV_CATEGORIES_TAG } from "@/lib/cache-tags";
 import { SITE, abs } from "@/lib/site";
 import { ldJson } from "@/lib/seo";
 
@@ -33,14 +35,22 @@ function niceName(name: string) {
   return lower.charAt(0).toLocaleUpperCase("vi") + lower.slice(1);
 }
 
-async function getFooterCategories() {
-  try {
-    return await prisma.category.findMany({
+// Footer chạy ở mọi trang → cache 1 giờ, xoá khi sửa danh mục (updateTag(NAV_CATEGORIES_TAG))
+const queryFooterCategories = unstable_cache(
+  () =>
+    prisma.category.findMany({
       where: { parentId: null },
       orderBy: [{ order: "asc" }, { name: "asc" }],
       take: 5,
       select: { id: true, slug: true, name: true },
-    });
+    }),
+  ["footer-categories"],
+  { revalidate: 3600, tags: [NAV_CATEGORIES_TAG] }
+);
+
+async function getFooterCategories() {
+  try {
+    return await queryFooterCategories();
   } catch {
     return [];
   }

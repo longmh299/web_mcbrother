@@ -1,7 +1,8 @@
 'use server';
 
 import { prisma } from '@/lib/prisma';
-import { revalidatePath } from 'next/cache';
+import { revalidatePath, updateTag } from 'next/cache';
+import { NEWS_LIST_TAG } from '@/lib/cache-tags';
 import { requireAdmin } from '@/lib/auth';
 import { recordSlugChange } from '@/lib/slug-redirect';
 import { sanitizeHtml } from '@/lib/sanitize';
@@ -23,6 +24,7 @@ function parseTags(raw: string): string[] {
 function revalidatePost(slug: string, oldSlug?: string) {
   revalidatePath('/admin/news');
   revalidatePath('/tin-tuc');
+  updateTag(NEWS_LIST_TAG);
   revalidatePath('/');
   revalidatePath(`/tin-tuc/${slug}`);
   if (oldSlug && oldSlug !== slug) revalidatePath(`/tin-tuc/${oldSlug}`);
@@ -106,6 +108,7 @@ export async function deletePost(fd: FormData) {
   await prisma.post.delete({ where: { id } });
   revalidatePath('/admin/news');
   revalidatePath('/tin-tuc');
+  updateTag(NEWS_LIST_TAG);
   revalidatePath('/');
 }
 
@@ -117,6 +120,7 @@ export async function togglePostPublished(fd: FormData) {
   await prisma.post.update({ where: { id }, data: { published: bool(fd, 'value') } });
   revalidatePath('/admin/news');
   revalidatePath('/tin-tuc');
+  updateTag(NEWS_LIST_TAG);
   revalidatePath('/');
 }
 
@@ -136,5 +140,6 @@ export async function bulkPostOp(fd: FormData) {
 
   revalidatePath('/admin/news');
   revalidatePath('/tin-tuc');
+  updateTag(NEWS_LIST_TAG);
   revalidatePath('/');
 }
