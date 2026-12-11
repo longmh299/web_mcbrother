@@ -2,7 +2,11 @@
 import { prisma } from "@/lib/prisma";
 import Link from "next/link";
 import type { Metadata } from "next";
+import { unstable_cache } from "next/cache";
+import { NEWS_LIST_TAG } from "@/lib/cache-tags";
 
+// Trang đọc ?q, ?categoryId, ?page nên vẫn render theo từng request,
+// nhưng phần truy vấn DB được cache (xem getData bên dưới).
 export const dynamic = "force-dynamic";
 
 type SearchParams = {
@@ -58,14 +62,7 @@ function cldPost(url?: string | null, w = 600, h = 450) {
   return url;
 }
 
-async function getData(params: SearchParams) {
-  const q = (params.q ?? "").trim();
-  const categoryId = params.categoryId
-    ? Number(params.categoryId)
-    : undefined;
-
-  const page = Math.max(1, Number(params.page) || 1);
-
+async function queryPosts(q: string, categoryId: number | undefined, page: number) {
   const where: any = {
     published: true,
   };
@@ -123,6 +120,32 @@ async function getData(params: SearchParams) {
       },
     }),
   ]);
+
+  return { count, items, categories };
+}
+
+// Cache danh sách bài viết 1 giờ (mỗi tổ hợp chuyên mục + trang là một mục cache).
+// Trước đây mọi lượt xem /tin-tuc (kể cả bot) đều chạy 3 truy vấn DB.
+// Đăng / sửa / xoá bài trong admin sẽ xoá cache ngay (updateTag(NEWS_LIST_TAG)).
+// Kết quả cache đi qua JSON nên createdAt là chuỗi — fmtDate() đã xử lý được cả hai.
+const queryPostsCached = unstable_cache(queryPosts, ["tin-tuc-list"], {
+  revalidate: 3600,
+  tags: [NEWS_LIST_TAG],
+});
+
+async function getData(params: SearchParams) {
+  const q = (params.q ?? "").trim();
+  const categoryId = params.categoryId
+    ? Number(params.categoryId)
+    : undefined;
+
+  const page = Math.max(1, Number(params.page) || 1);
+
+  // Tìm kiếm (?q=), chuyên mục/trang lạ (bot dò ?page=9999) → không cache, tránh phình bộ nhớ cache
+  const cacheable = !q && page <= 50 && (categoryId === undefined || Number.isInteger(categoryId));
+  const { count, items, categories } = cacheable
+    ? await queryPostsCached("", categoryId, page)
+    : await queryPosts(q, categoryId, page);
 
   return {
     q,
