@@ -1,3 +1,5 @@
+import { legacyRedirects } from './lib/legacy-redirects.mjs';
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   // Ẩn header "X-Powered-By: Next.js"
@@ -50,6 +52,8 @@ const nextConfig = {
         destination: '/san-pham/may-dan-nhan-decal-chai-tron-tu-dong',
         permanent: true,
       },
+      // Các URL cũ khác Search Console báo 404 → xem lib/legacy-redirects.mjs
+      ...legacyRedirects,
     ];
   },
 
