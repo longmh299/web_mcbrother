@@ -60,7 +60,7 @@ export type Extracted = {
   images: { url: string; alt: string }[];
 };
 
-export async function extractFile(buf: Buffer, fileName: string): Promise<Extracted> {
+export async function extractFile(buf: Buffer, fileName: string, opts: { skipImages?: boolean } = {}): Promise<Extracted> {
   const ext = (fileName.split(".").pop() || "").toLowerCase();
 
   if (ext === "doc" || ext === "xls") {
@@ -76,7 +76,7 @@ export async function extractFile(buf: Buffer, fileName: string): Promise<Extrac
         convertImage: mammoth.images.imgElement(async (img) => {
           const b64 = await img.read("base64");
           // bỏ ảnh quá nhỏ (icon, logo, chữ ký) — dưới ~6KB
-          if (b64.length > 8000) {
+          if (!opts.skipImages && b64.length > 8000) {
             uploads.push(
               cloudinary.uploader
                 .upload(`data:${img.contentType};base64,${b64}`, { folder: "mcbrother/products", resource_type: "image" })
