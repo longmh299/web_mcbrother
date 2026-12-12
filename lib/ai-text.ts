@@ -139,6 +139,9 @@ export async function streamChatAI(opts: {
                 controller.enqueue(enc.encode(ev.delta.text));
                 return;
               }
+              if (ev.type === "message_delta" && ev.delta?.stop_reason && ev.delta.stop_reason !== "end_turn") {
+                console.warn("CHAT_STOP", ev.delta.stop_reason);
+              }
               if (ev.type === "error") {
                 console.error("CHAT_STREAM_ERROR", ev.error);
                 controller.close();
