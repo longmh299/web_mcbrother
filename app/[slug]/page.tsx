@@ -11,6 +11,7 @@ import { sanitizeHtml } from "@/lib/sanitize";
 import Image from "next/image";
 import Link from "next/link";
 import { cache } from "react";
+import { langAlternates } from "@/lib/intl";
 export const runtime = "nodejs";
 // ISR: cache trang danh mục, làm mới tối đa sau 60 giây
 export const revalidate = 3600;
@@ -44,7 +45,7 @@ export async function generateMetadata(
   return {
     title: brandTitle(title),
     description,
-    alternates: { canonical: url },
+    alternates: { canonical: url, languages: langAlternates(url, `/${c.slug}`, { noindex: !!c.noindex }) },
     openGraph: {
       title,
       description,

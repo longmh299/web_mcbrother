@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { SITE } from "@/lib/site";
 import HeaderSearch from "./HeaderSearch";
+import { enUrlFor } from "@/lib/intl";
 
 type Cat = {
   id: number;
@@ -24,6 +25,8 @@ const nav = [
 
 export default function Header({ categories = [] }: { categories: Cat[] }) {
   const pathname = usePathname();
+  // link sang bản tiếng Anh mcbrother.net (chỉ hiện khi đặt NEXT_PUBLIC_EN_SITE_URL)
+  const enHref = enUrlFor(pathname);
   const [activeTab, setActiveTab] = useState<number | null>(null);
   const [open, setOpen] = useState(false); // menu mobile
 
@@ -179,6 +182,11 @@ export default function Header({ categories = [] }: { categories: Cat[] }) {
           <Link href="/lien-he" className="btn-pill-dark min-h-[44px] px-5 font-medium">
             Báo giá
           </Link>
+          {enHref && (
+            <a href={enHref} hrefLang="en" lang="en" title="English version" className="text-[14px] font-semibold text-[var(--color-ink)] underline-offset-4 hover:text-[var(--color-brass)] hover:underline">
+              EN
+            </a>
+          )}
         </div>
 
         {/* MOBILE: tìm kiếm + nút menu */}
@@ -202,6 +210,11 @@ export default function Header({ categories = [] }: { categories: Cat[] }) {
       {open && (
         <div className="max-h-[calc(100vh-80px)] overflow-y-auto border-t border-[var(--color-line)] bg-[var(--color-bg)] md:hidden">
           <nav aria-label="Menu mobile" className="flex flex-col px-4 py-4">
+            {enHref && (
+              <a href={enHref} hrefLang="en" lang="en" className="border-b border-[var(--color-line)] py-4 font-display text-[22px] font-semibold tracking-[-0.02em]">
+                English
+              </a>
+            )}
             {nav.map((item) => (
               <Link
                 key={item.href}

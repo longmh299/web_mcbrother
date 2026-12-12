@@ -4,12 +4,14 @@ import Link from "next/link";
 import ProductCard from "@/components/ProductCard";
 import CategoryMegaMenu from "@/components/CategoryMegaMenu";
 import type { Metadata } from "next";
+import { langAlternates } from "@/lib/intl";
+import { abs } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Sản phẩm – Máy chế biến & đóng gói thực phẩm",
   description:
     "Danh mục máy chế biến thực phẩm, máy đóng gói, máy hút chân không, máy co màng, máy in date, máy chiết rót… chính hãng từ MCBROTHER. Báo giá nhanh, lắp đặt tận nơi.",
-  alternates: { canonical: "/san-pham" },
+  alternates: { canonical: "/san-pham", languages: langAlternates(abs("/san-pham"), "/san-pham") },
   openGraph: {
     title: "Sản phẩm | MCBROTHER",
     description:

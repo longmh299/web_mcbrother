@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { SITE, abs } from "@/lib/site";
 import { ldJson } from "@/lib/seo";
+import { langAlternates } from "@/lib/intl";
 
 /* ================= DATA ================= */
 // Năm thành lập dùng để tự tính "số năm kinh nghiệm" (không phải sửa tay mỗi năm)
@@ -77,7 +78,7 @@ const COMMITMENTS = [
 export const metadata: Metadata = {
   title: "Giới thiệu",
   description: `${SITE.legalName} (thành lập ${FOUNDED_YEAR}) chuyên cung cấp máy chế biến & đóng gói cho ngành thực phẩm, dược phẩm, hoá mỹ phẩm: tư vấn giải pháp, lắp đặt tận nơi, bảo hành và hỗ trợ kỹ thuật.`,
-  alternates: { canonical: "/gioi-thieu" },
+  alternates: { canonical: "/gioi-thieu", languages: langAlternates(abs("/gioi-thieu"), "/gioi-thieu") },
   openGraph: { title: "Giới thiệu | MCBROTHER", url: "/gioi-thieu" },
 };
 

@@ -8,6 +8,7 @@ import { decode } from 'he';
 import { ImageOff } from 'lucide-react';
 import { abs } from '@/lib/site';
 import { brandTitle, metaDescription, absImage, breadcrumbJsonLd, ldJson } from '@/lib/seo';
+import { langAlternates } from "@/lib/intl";
 
 export const revalidate = 86400;
 
@@ -140,7 +141,7 @@ export async function generateMetadata({
   return {
     title: brandTitle(title),
     description,
-    alternates: { canonical: url },
+    alternates: { canonical: url, languages: langAlternates(url, `/tin-tuc/${post.slug}`, { noindex: !!post.noindex }) },
     openGraph: {
       type: 'article',
       title: post.title,

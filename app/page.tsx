@@ -8,6 +8,7 @@ import { cld } from "@/lib/cloudinary";
 import { SITE } from "@/lib/site";
 import { formatPrice, hasPrice } from "@/lib/price";
 import { cache } from "react";
+import { langAlternates } from "@/lib/intl";
 
 export const revalidate = 3600;
 export const runtime = "nodejs";
@@ -38,6 +39,7 @@ export const metadata: Metadata = {
 
   alternates: {
     canonical: SITE_URL,
+    languages: langAlternates(SITE_URL, "/"),
   },
 
   openGraph: {

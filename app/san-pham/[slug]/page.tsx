@@ -11,6 +11,7 @@ import { abs } from "@/lib/site";
 import { brandTitle, metaDescription, absImage, breadcrumbJsonLd, ldJson, NO_IMAGE } from "@/lib/seo";
 import { formatPrice, hasPrice } from "@/lib/price";
 import { SITE } from "@/lib/site";
+import { langAlternates } from "@/lib/intl";
 /* ===================== CONFIG ===================== */
 // ĐỔI SANG ZALO CỦA BẠN
 const ZALO_URL = 'https://zalo.me/0834551888';
@@ -141,7 +142,7 @@ export async function generateMetadata(
   return {
     title: brandTitle(title),
     description,
-    alternates: { canonical: url },
+    alternates: { canonical: url, languages: langAlternates(url, `/san-pham/${p.slug}`, { noindex: !!p.noindex }) },
     openGraph: {
       type: 'website',
       url,

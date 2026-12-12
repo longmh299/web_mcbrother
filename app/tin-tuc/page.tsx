@@ -4,6 +4,8 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { unstable_cache } from "next/cache";
 import { NEWS_LIST_TAG } from "@/lib/cache-tags";
+import { langAlternates } from "@/lib/intl";
+import { abs } from "@/lib/site";
 
 // Trang đọc ?q, ?categoryId, ?page nên vẫn render theo từng request,
 // nhưng phần truy vấn DB được cache (xem getData bên dưới).
@@ -177,7 +179,8 @@ export async function generateMetadata({
     title: page > 1 ? `Tin tức – Trang ${page}` : "Tin tức – Kiến thức máy chế biến & đóng gói",
     description:
       "Tin tức, kinh nghiệm chọn máy, hướng dẫn vận hành và bảo trì máy chế biến – đóng gói thực phẩm từ đội ngũ kỹ thuật MCBROTHER.",
-    alternates: { canonical },
+    // chỉ trang 1 không lọc mới có bản tiếng Anh tương ứng
+    alternates: { canonical, languages: canonical === "/tin-tuc" ? langAlternates(abs("/tin-tuc"), "/tin-tuc") : undefined },
     openGraph: { title: "Tin tức | MCBROTHER", url: canonical },
     // Trang kết quả tìm kiếm nội bộ: không cho Google index, vẫn cho đi theo link
     robots: hasQuery ? { index: false, follow: true } : undefined,
