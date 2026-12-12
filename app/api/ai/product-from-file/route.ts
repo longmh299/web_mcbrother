@@ -7,6 +7,7 @@ import { rateLimit } from "@/lib/rate-limit";
 import { prisma } from "@/lib/prisma";
 import { AiError } from "@/lib/ai-text";
 import { draftProductFromFile, extractFile } from "@/lib/product-from-file";
+import { downloadKhoQuote, getKhoQuote } from "@/lib/web-kho";
 
 export const runtime = "nodejs";
 // Claude Sonnet viết cả bài có thể mất 1–2 phút
@@ -24,25 +25,34 @@ export async function POST(req: Request) {
 
   const body = await req.json().catch(() => ({} as any));
   const fileUrl = String(body?.fileUrl || "");
-  const fileName = String(body?.fileName || "file").slice(0, 200);
+  let fileName = String(body?.fileName || "file").slice(0, 200);
   const note = String(body?.note || "");
+  const quoteId = String(body?.quoteId || "");
 
-  // Chỉ nhận file nằm trên Cloudinary của web (chặn tải URL tuỳ ý)
+  // File chọn tay: chỉ nhận file nằm trên Cloudinary của web (chặn tải URL tuỳ ý)
   const cloud = process.env.CLOUDINARY_CLOUD_NAME;
-  let u: URL;
-  try {
-    u = new URL(fileUrl);
-  } catch {
-    return NextResponse.json({ ok: false, error: "Thiếu file" }, { status: 400 });
-  }
-  if (u.protocol !== "https:" || u.hostname !== "res.cloudinary.com" || !u.pathname.startsWith(`/${cloud}/`)) {
-    return NextResponse.json({ ok: false, error: "File không hợp lệ" }, { status: 400 });
+  let u: URL | null = null;
+  if (!quoteId) {
+    try {
+      u = new URL(fileUrl);
+    } catch {
+      return NextResponse.json({ ok: false, error: "Thiếu file" }, { status: 400 });
+    }
+    if (u.protocol !== "https:" || u.hostname !== "res.cloudinary.com" || !u.pathname.startsWith(`/${cloud}/`)) {
+      return NextResponse.json({ ok: false, error: "File không hợp lệ" }, { status: 400 });
+    }
   }
 
   try {
-    const fr = await fetch(u);
-    if (!fr.ok) throw new AiError("Không tải được file vừa upload", 502);
-    const buf = Buffer.from(await fr.arrayBuffer());
+    let buf: Buffer;
+    if (u) {
+      const fr = await fetch(u);
+      if (!fr.ok) throw new AiError("Không tải được file vừa upload", 502);
+      buf = Buffer.from(await fr.arrayBuffer());
+    } else {
+      fileName = (await getKhoQuote(quoteId)).fileName;
+      buf = await downloadKhoQuote(quoteId);
+    }
     if (buf.length > MAX_BYTES) throw new AiError("File lớn quá 30MB", 400);
 
     const [extracted, cats] = await Promise.all([

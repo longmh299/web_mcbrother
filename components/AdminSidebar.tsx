@@ -12,6 +12,7 @@ import {
   Inbox,
   BarChart3,
   SearchCheck,
+  FileText,
   Users,
   ExternalLink,
   LogOut,
@@ -23,6 +24,7 @@ import { logoutAction } from "@/app/admin/login/actions";
 const NAV = [
   { href: "/admin", label: "Bảng điều khiển", icon: LayoutDashboard, exact: true },
   { href: "/admin/products", label: "Sản phẩm", icon: Package },
+  { href: "/admin/bao-gia", label: "Báo giá chờ viết", icon: FileText },
   { href: "/admin/categories", label: "Danh mục SP", icon: FolderTree },
   { href: "/admin/news", label: "Tin tức", icon: Newspaper },
   { href: "/admin/news-categories", label: "Chuyên mục tin tức", icon: Tags },

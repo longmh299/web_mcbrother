@@ -201,3 +201,12 @@ model ExcludedIp {
   note      String?  @db.VarChar(120)
   createdAt DateTime @default(now())
 }
+
+/// Báo giá bên web kho đã viết bài (done) hoặc bỏ qua (skip)
+model QuoteWriteUp {
+  quoteId        String   @id
+  status         String
+  productId      Int?
+  quoteUpdatedAt DateTime
+  updatedAt      DateTime @default(now()) @updatedAt
+}

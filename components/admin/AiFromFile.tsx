@@ -38,11 +38,14 @@ export default function AiFromFile({
   onSetCover,
   onAddGallery,
   isNew,
+  quote,
 }: {
   onApply: (r: AiFromFileResult) => void;
   onSetCover: (url: string) => void;
   onAddGallery: (url: string) => void;
   isNew: boolean;
+  /** báo giá chọn sẵn từ web kho */
+  quote?: { id: string; title: string; fileName: string } | null;
 }) {
   const fileRef = useRef<HTMLInputElement>(null);
   const [file, setFile] = useState<File | null>(null);
@@ -53,19 +56,23 @@ export default function AiFromFile({
   const [usedImg, setUsedImg] = useState<Record<string, "cover" | "gallery">>({});
 
   async function run() {
-    if (!file) return;
+    if (!file && !quote) return;
     if (!isNew && !confirm("AI sẽ GHI ĐÈ nội dung đang có trong form (chưa lưu cho tới khi bạn bấm Lưu). Tiếp tục?")) return;
     setError("");
     setResult(null);
     setUsedImg({});
     try {
-      setStep("upload");
-      const fileUrl = await uploadRaw(file);
+      // file chọn tay được ưu tiên; không có thì dùng báo giá từ web kho
+      let source: { fileUrl: string; fileName: string } | { quoteId: string };
+      if (file) {
+        setStep("upload");
+        source = { fileUrl: await uploadRaw(file), fileName: file.name };
+      } else source = { quoteId: quote!.id };
       setStep("ai");
       const res = await fetch("/api/ai/product-from-file", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ fileUrl, fileName: file.name, note }),
+        body: JSON.stringify({ ...source, note }),
       });
       const j = await res.json().catch(() => null);
       if (!j?.ok) throw new Error(j?.error || `Lỗi ${res.status}`);
@@ -92,6 +99,12 @@ export default function AiFromFile({
             Không đưa giá lên web. <b>Chưa lưu gì</b> — bạn đọc lại, chọn ảnh rồi mới bấm Tạo/Lưu.
           </p>
 
+          {quote && !file && (
+            <p className="mt-3 rounded-lg border border-violet-200 bg-white p-3 text-sm text-slate-700">
+              Báo giá từ web kho: <b>{quote.title}</b> ({quote.fileName}). Bấm nút bên dưới để AI đọc và viết.
+            </p>
+          )}
+
           <div className="mt-4 flex flex-wrap items-center gap-2">
             <input
               ref={fileRef}
@@ -114,7 +127,7 @@ export default function AiFromFile({
             {file && <span className="max-w-[260px] truncate text-sm text-slate-700">{file.name}</span>}
           </div>
 
-          {file && (
+          {(file || quote) && (
             <div className="mt-3 space-y-3">
               <input
                 value={note}
