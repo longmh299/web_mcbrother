@@ -54,5 +54,5 @@ export async function loadQuotes(ids: string[]) {
 /** Rà lần cuối: báo giá có giá tiền, AI lỡ đưa vào bài thì cảnh báo người duyệt */
 export function findPrices(text: string) {
   const plain = text.replace(/<[^>]+>/g, " ");
-  return [...new Set(plain.match(/\d[\d.,]*\s*(?:đồng|vnđ|vnd|triệu|tr\b|đ(?![\p{L}])|\$|usd)/giu) || [])].slice(0, 5);
+  return [...new Set(plain.match(/\d[\d.,]*\s*(?:đồng|vnđ|vnd|triệu|tr(?![\p{L}])|đ(?![\p{L}])|\$|usd)/giu) || [])].slice(0, 5);
 }
