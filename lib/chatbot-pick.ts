@@ -21,7 +21,7 @@ export async function aiPickProducts(items: Item[], messages: ChatMsg[]): Promis
       model: "claude-haiku-5-5", // luôn dùng bản rẻ, kể cả khi CHATBOT_MODEL đổi sang bản đắt hơn
       maxTokens: 1000,
       system: [
-        { text: "Chọn máy trong danh mục đáp ứng nhu cầu khách đang nói tới (hiểu theo công việc cần làm, không chỉ khớp chữ). Chỉ trả về mảng JSON số thứ tự, tối đa 5, hợp nhất đứng trước. Không máy nào hợp thì trả []." },
+        { text: "Chọn máy trong danh mục đáp ứng nhu cầu khách đang nói tới (hiểu theo công việc cần làm, không chỉ khớp chữ). Khách cần nhiều công đoạn thì chọn máy cho TỪNG công đoạn (cả đóng gói); khách đã đổi ý thì chỉ chọn theo nhu cầu mới nhất. Chỉ trả về mảng JSON số thứ tự, tối đa 5, hợp nhất đứng trước. Không máy nào hợp thì trả []." },
         { text: `DANH MỤC (số|tên|nhóm|mô tả):\n${list}`, cache: true },
       ],
       messages: [{ role: "user", content: talk }],
