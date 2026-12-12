@@ -147,6 +147,20 @@ function revalidateProduct(slug: string, oldSlug?: string) {
   if (oldSlug && oldSlug !== slug) revalidatePath(`/san-pham/${oldSlug}`);
 }
 
+/** Bài viết từ báo giá web kho → đánh dấu "đã viết". Lỗi ở đây không làm hỏng việc lưu sản phẩm. */
+async function markQuoteDone(fd: FormData, productId: number) {
+  const quoteId = asString(fd.get('quoteId'));
+  const updatedAt = new Date(asString(fd.get('quoteUpdatedAt')));
+  if (!quoteId || Number.isNaN(updatedAt.getTime())) return;
+  const data = { status: 'done', productId, quoteUpdatedAt: updatedAt };
+  try {
+    await prisma.quoteWriteUp.upsert({ where: { quoteId }, update: data, create: { quoteId, ...data } });
+    revalidatePath('/admin/bao-gia');
+  } catch (e) {
+    console.error('MARK_QUOTE_DONE_ERROR', e);
+  }
+}
+
 /* ===================== Lưu sản phẩm (tạo mới + sửa) ===================== */
 
 export type SaveResult =
@@ -177,6 +191,7 @@ export async function saveProduct(formData: FormData): Promise<SaveResult> {
         select: { id: true, slug: true },
       });
       revalidateProduct(created.slug);
+      await markQuoteDone(formData, created.id);
       return { ok: true, id: created.id, slug: created.slug, created: true };
     }
 

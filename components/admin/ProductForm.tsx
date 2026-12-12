@@ -109,10 +109,12 @@ export default function ProductForm({
   initial,
   categories,
   siteUrl,
+  quote,
 }: {
   initial: ProductFormData;
   categories: CategoryOption[];
   siteUrl: string;
+  quote?: { id: string; title: string; fileName: string; updatedAt: string } | null;
 }) {
   const router = useRouter();
   const isNew = !initial.id;
@@ -306,6 +308,12 @@ export default function ProductForm({
       className="pb-24"
     >
       {initial.id && <input type="hidden" name="id" value={initial.id} />}
+      {quote && (
+        <>
+          <input type="hidden" name="quoteId" value={quote.id} />
+          <input type="hidden" name="quoteUpdatedAt" value={quote.updatedAt} />
+        </>
+      )}
       <input type="hidden" name="attributes" value={JSON.stringify(attrs.items)} />
       <input type="hidden" name="faqs" value={JSON.stringify(faqs.items)} />
       <input type="hidden" name="specTable" value={JSON.stringify(spec)} />
@@ -338,6 +346,7 @@ export default function ProductForm({
         {/* ===================== CỘT CHÍNH ===================== */}
         <div className="min-w-0 space-y-6">
           <AiFromFile
+            quote={quote}
             isNew={isNew}
             onApply={applyAiDraft}
             onSetCover={(u) => {
