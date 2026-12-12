@@ -21,7 +21,7 @@ export class AiError extends Error {
 }
 
 /** Gửi 1 câu lệnh, trả về chữ AI viết. json=true -> yêu cầu AI chỉ trả JSON. */
-export async function askAI(opts: { prompt: string; maxTokens: number; temperature?: number; json?: boolean }): Promise<{ text: string; provider: AiProvider }> {
+export async function askAI(opts: { prompt: string; maxTokens: number; temperature?: number; json?: boolean; blocks?: unknown[]; model?: string }): Promise<{ text: string; provider: AiProvider }> {
   const provider = aiProvider();
   if (!provider) throw new AiError("no-key", 500);
   const temperature = opts.temperature ?? 0.5;
@@ -35,13 +35,13 @@ export async function askAI(opts: { prompt: string; maxTokens: number; temperatu
         "anthropic-version": "2023-06-01",
       },
       body: JSON.stringify({
-        model: process.env.ANTHROPIC_MODEL?.trim() || "claude-haiku-5-5",
+        model: opts.model || process.env.ANTHROPIC_MODEL?.trim() || "claude-haiku-5-5",
         // ✅ model Claude mới có thể "suy nghĩ" trước khi viết, phần đó cũng tính vào max_tokens
         //    -> cho dư (chỉ trả tiền phần thật sự dùng), tránh hết lượt trước khi kịp viết câu trả lời
         max_tokens: Math.max(opts.maxTokens * 4, 2048),
         // ✅ không gửi temperature: các model Claude mới báo lỗi 400 "temperature is deprecated"
         ...(opts.json ? { system: "Chỉ trả về đúng 1 đối tượng JSON hợp lệ, không thêm chữ nào khác, không bọc trong ```." } : {}),
-        messages: [{ role: "user", content: opts.prompt }],
+        messages: [{ role: "user", content: opts.blocks?.length ? [...opts.blocks, { type: "text", text: opts.prompt }] : opts.prompt }],
       }),
     });
     const data: any = await res.json().catch(() => null);

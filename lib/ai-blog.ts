@@ -20,6 +20,38 @@ const clip = (s: unknown, n: number) => String(s ?? "").replace(/\s+/g, " ").tri
 
 export type BlogProduct = { slug: string; name: string; coverImage: string | null; facts: string };
 
+export const productFactsSelect = {
+  slug: true, name: true, sku: true, short: true, coverImage: true, price: true, power: true, voltage: true,
+  dimensions: true, weight: true, material: true, functions: true, warranty: true, highlights: true,
+  category: { select: { name: true } },
+} as const;
+
+export function toBlogProduct(r: {
+  slug: string; name: string; short: string | null; coverImage: string | null; power: string | null; voltage: string | null;
+  dimensions: string | null; weight: string | null; material: string | null; functions: string | null; warranty: string | null;
+  highlights: string[]; category: { name: string } | null;
+}): BlogProduct {
+  return {
+    slug: r.slug,
+    name: r.name,
+    coverImage: r.coverImage,
+    facts: [
+      r.category?.name && `Danh mục: ${r.category.name}`,
+      r.short && `Mô tả: ${clip(stripHtml(r.short), 300)}`,
+      r.power && `Công suất: ${r.power}`,
+      r.voltage && `Điện áp: ${r.voltage}`,
+      r.dimensions && `Kích thước: ${r.dimensions}`,
+      r.weight && `Trọng lượng: ${r.weight}`,
+      r.material && `Chất liệu: ${r.material}`,
+      r.functions && `Chức năng: ${clip(r.functions, 200)}`,
+      r.warranty && `Bảo hành: ${r.warranty}`,
+      r.highlights?.length && `Điểm nổi bật: ${r.highlights.slice(0, 5).join("; ")}`,
+    ]
+      .filter(Boolean)
+      .join(" | "),
+  };
+}
+
 /** Sản phẩm liên quan tới chủ đề, xếp theo số từ khoá khớp */
 export async function relatedProducts(topic: string, take = 6): Promise<BlogProduct[]> {
   const tokens = keywordTokens(topic);
@@ -33,11 +65,7 @@ export async function relatedProducts(topic: string, take = 6): Promise<BlogProd
         { category: { name: { contains: t, mode: "insensitive" as const } } },
       ]),
     },
-    select: {
-      slug: true, name: true, short: true, coverImage: true, price: true, power: true, voltage: true,
-      dimensions: true, weight: true, material: true, functions: true, warranty: true, highlights: true,
-      category: { select: { name: true } },
-    },
+    select: productFactsSelect,
     take: 60,
   });
   const score = (r: (typeof rows)[number]) => {
@@ -48,25 +76,7 @@ export async function relatedProducts(topic: string, take = 6): Promise<BlogProd
     .map((r) => ({ r, s: score(r) }))
     .sort((a, b) => b.s - a.s)
     .slice(0, take)
-    .map(({ r }) => ({
-      slug: r.slug,
-      name: r.name,
-      coverImage: r.coverImage,
-      facts: [
-        r.category?.name && `Danh mục: ${r.category.name}`,
-        r.short && `Mô tả: ${clip(stripHtml(r.short), 300)}`,
-        r.power && `Công suất: ${r.power}`,
-        r.voltage && `Điện áp: ${r.voltage}`,
-        r.dimensions && `Kích thước: ${r.dimensions}`,
-        r.weight && `Trọng lượng: ${r.weight}`,
-        r.material && `Chất liệu: ${r.material}`,
-        r.functions && `Chức năng: ${clip(r.functions, 200)}`,
-        r.warranty && `Bảo hành: ${r.warranty}`,
-        r.highlights?.length && `Điểm nổi bật: ${r.highlights.slice(0, 5).join("; ")}`,
-      ]
-        .filter(Boolean)
-        .join(" | "),
-    }));
+    .map(({ r }) => toBlogProduct(r));
 }
 
 /** Bài viết đã đăng: liên quan tới chủ đề (để link nội bộ) + toàn bộ tiêu đề gần đây (để tránh trùng) */
@@ -104,7 +114,7 @@ export function productFigure(p: BlogProduct) {
  * Làm sạch bài AI viết: bỏ script/style/class, H1 → H2, [[SP:slug]] → ảnh sản phẩm thật (tối đa 3),
  * chỉ giữ link nội bộ có thật (/san-pham/…, /tin-tuc/…, /lien-he) + gọi điện / Zalo; link lạ → giữ chữ, bỏ link.
  */
-export function cleanAiArticle(raw: string, products: BlogProduct[], postSlugs: string[]) {
+export function cleanAiArticle(raw: string, products: BlogProduct[], postSlugs: string[], maxFigures = 3) {
   const productBySlug = new Map(products.map((p) => [p.slug, p]));
   const posts = new Set(postSlugs);
   const used = new Set<string>();
@@ -117,7 +127,7 @@ export function cleanAiArticle(raw: string, products: BlogProduct[], postSlugs: 
     .replace(/<\/h1>/gi, "</h2>")
     .replace(/(?:<p>\s*)?\[\[SP:([a-z0-9-]+)\]\](?:\s*<\/p>)?/gi, (_m, slug: string) => {
       const p = productBySlug.get(slug);
-      if (!p || used.has(slug) || used.size >= 3) return "";
+      if (!p || used.has(slug) || used.size >= maxFigures) return "";
       used.add(slug);
       return productFigure(p);
     })
