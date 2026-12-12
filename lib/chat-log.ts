@@ -1,5 +1,6 @@
 // Lưu mọi cuộc chat + gom câu "bot bí". Lỗi ở đây KHÔNG được làm hỏng việc trả lời khách.
 import { prisma } from "@/lib/prisma";
+import { splitReply } from "@/lib/chat-extras";
 
 export type LogMsg = { r: "user" | "assistant"; c: string; t: string };
 const MAX_STORED = 80;
@@ -64,7 +65,7 @@ export function answerStream(
           c.enqueue(enc.encode(text));
         } catch {} // khách đóng khung chat: vẫn lưu lại bên dưới
       };
-      for (let attempt = 0; attempt < 2 && !answer.trim(); attempt++) {
+      for (let attempt = 0; attempt < 2 && !splitReply(answer).text.trim(); attempt++) {
         const filter = markerFilter();
         const dec = new TextDecoder();
         try {
@@ -80,9 +81,9 @@ export function answerStream(
         const last = filter.end();
         send(last.rest);
         reason = last.reason ?? reason;
-        if (!answer.trim()) console.warn("CHAT_EMPTY_ANSWER lần", attempt + 1);
+        if (!splitReply(answer).text.trim()) console.warn("CHAT_EMPTY_ANSWER lần", attempt + 1);
       }
-      if (!answer.trim()) {
+      if (!splitReply(answer).text.trim()) {
         send(fallback);
         reason = "bot trả lời rỗng (lỗi AI)";
       }

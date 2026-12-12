@@ -3,7 +3,7 @@
 //  - Kiến thức lấy từ sản phẩm thật trong DB (lib/chatbot-knowledge.ts), không báo giá, không bịa thông số
 //  - Khách gõ số điện thoại trong chat -> tự lưu thành 1 liên hệ (Admin > Liên hệ) + gửi email báo như form liên hệ
 //    Các tin nhắn sau đó được cập nhật vào cùng liên hệ đó để sales đọc đủ cuộc trò chuyện.
-import { NextResponse } from "next/server";
+import { NextResponse, after } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { rateLimit, clientIp } from "@/lib/rate-limit";
 import { isBotUA } from "@/lib/track-filter";
@@ -13,6 +13,8 @@ import { getCatalog, searchProducts, productDetails, systemRules } from "@/lib/c
 import { SITE } from "@/lib/site";
 import { appendChat, answerStream } from "@/lib/chat-log";
 import { aiPickProducts } from "@/lib/chatbot-pick";
+import { splitReply } from "@/lib/chat-extras";
+import { composeLead, oldSummary, summarizeLead } from "@/lib/chat-summary";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -40,7 +42,9 @@ function cleanMessages(input: unknown): ChatMsg[] {
   const out: ChatMsg[] = [];
   for (const m of input.slice(-MAX_TURNS * 2)) {
     const role = m?.role === "assistant" ? "assistant" : m?.role === "user" ? "user" : null;
-    const content = String(m?.content ?? "").trim().slice(0, MAX_LEN);
+    let content = String(m?.content ?? "").trim();
+    if (role === "assistant") content = splitReply(content).text; // bỏ phần nút bấm nhanh
+    content = content.slice(0, MAX_LEN);
     if (!role || !content) continue;
     // gộp 2 tin liền nhau cùng người gửi (API yêu cầu luân phiên)
     if (out.length && out[out.length - 1].role === role) out[out.length - 1].content += "\n" + content;
@@ -89,9 +93,17 @@ export async function POST(req: Request) {
   try {
     if (leadId) {
       // cập nhật cuộc trò chuyện vào liên hệ đã lưu (chỉ liên hệ do chatbot tạo, trong 3 giờ)
-      await prisma.contactMessage.updateMany({
-        where: { id: leadId, subject: { startsWith: "Chatbot" }, createdat: { gt: new Date(Date.now() - 3 * 3600_000) } },
-        data: { message: transcript(messages) },
+      const where = { id: leadId, subject: { startsWith: "Chatbot" }, createdat: { gt: new Date(Date.now() - 3 * 3600_000) } };
+      // tóm tắt chạy sau khi đã trả lời khách, không làm khách chờ
+      after(async () => {
+        try {
+          const row = await prisma.contactMessage.findFirst({ where, select: { message: true } });
+          if (!row) return;
+          const summary = (await summarizeLead(messages)) || oldSummary(row.message);
+          await prisma.contactMessage.updateMany({ where, data: { message: composeLead(summary, transcript(messages)) } });
+        } catch (e) {
+          console.error("CHAT_LEAD_ERROR", e);
+        }
       });
     } else {
       const phone = findPhone(userText);
@@ -108,8 +120,20 @@ export async function POST(req: Request) {
         };
         const saved = await prisma.contactMessage.create({ data, select: { id: true } });
         leadId = saved.id;
-        // email báo: không chờ, lỗi không ảnh hưởng khách
-        notifyByEmail({ ...data, ua: data.useragent, adminUrl: site ? `${site}/admin/lien-he` : undefined }).catch(() => {});
+        // tóm tắt nhu cầu rồi mới gửi email, chạy sau khi đã trả lời khách; tóm tắt lỗi vẫn gửi
+        after(async () => {
+          let message = data.message;
+          try {
+            const summary = await summarizeLead(messages);
+            if (summary) {
+              message = composeLead(summary, data.message);
+              await prisma.contactMessage.update({ where: { id: saved.id }, data: { message } });
+            }
+          } catch (e) {
+            console.error("CHAT_LEAD_ERROR", e);
+          }
+          await notifyByEmail({ ...data, message, ua: data.useragent, adminUrl: site ? `${site}/admin/lien-he` : undefined }).catch(() => {});
+        });
       }
     }
   } catch (e) {
@@ -169,7 +193,7 @@ export async function POST(req: Request) {
     });
     const first = await ask(); // lỗi ngay từ đầu thì rơi xuống catch bên dưới
     const logged = answerStream(ask, first, FALLBACK, (answer, reason) =>
-      appendChat(sessionId, { r: "assistant", c: answer }, reason ? { unanswered: `${question} → ${reason}` } : {})
+      appendChat(sessionId, { r: "assistant", c: splitReply(answer).text }, reason ? { unanswered: `${question} → ${reason}` } : {})
     );
     return new Response(logged, { status: 200, headers });
   } catch (e) {

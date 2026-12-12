@@ -5,9 +5,11 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
+import { Fragment, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { SITE } from "@/lib/site";
 import { trackLead } from "@/lib/track";
+import { productSlugs, splitReply } from "@/lib/chat-extras";
+import ChatProductCards from "@/components/ChatProductCards";
 
 type Msg = { role: "user" | "assistant"; content: string };
 
@@ -133,6 +135,11 @@ export default function ChatBot() {
       } catch {}
     }, 20000);
     return () => clearTimeout(t);
+  }, []);
+
+  const scrollDown = useCallback(() => {
+    const el = listRef.current;
+    if (el) el.scrollTop = el.scrollHeight;
   }, []);
 
   // tự cuộn xuống tin mới
@@ -280,8 +287,13 @@ export default function ChatBot() {
 
           {/* tin nhắn */}
           <div ref={listRef} className="flex-1 space-y-3 overflow-y-auto bg-[#F6F4EF] px-3 py-4">
-            {msgs.map((m, i) => (
-              <div key={i} className={`flex ${m.role === "user" ? "justify-end" : "justify-start"}`}>
+            {msgs.map((m, i) => {
+              const reply = m.role === "assistant" ? splitReply(m.content) : null;
+              const text = reply ? reply.text : m.content;
+              const done = !(busy && i === msgs.length - 1);
+              const slugs = reply && done ? productSlugs(reply.text) : [];
+              return (
+              <div key={i} className={`flex flex-col ${m.role === "user" ? "items-end" : "items-start"}`}>
                 <div
                   className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-[14.5px] leading-relaxed ${
                     m.role === "user"
@@ -289,8 +301,8 @@ export default function ChatBot() {
                       : "rounded-bl-md border border-[var(--color-line)] bg-white text-[var(--color-ink)]"
                   }`}
                 >
-                  {m.content ? (
-                    m.role === "user" ? <div className="whitespace-pre-wrap">{m.content}</div> : <Rich text={m.content} />
+                  {text ? (
+                    m.role === "user" ? <div className="whitespace-pre-wrap">{text}</div> : <Rich text={text} />
                   ) : (
                     <span className="inline-flex gap-1 py-1" aria-label="Đang trả lời">
                       <span className="h-2 w-2 animate-bounce rounded-full bg-slate-400 [animation-delay:-0.3s]" />
@@ -299,8 +311,27 @@ export default function ChatBot() {
                     </span>
                   )}
                 </div>
+                {slugs.length > 0 && (
+                  <ChatProductCards slugs={slugs} onQuote={(name) => send(`Em muốn nhận báo giá ${name}`)} onLoaded={scrollDown} />
+                )}
+                {/* nút trả lời nhanh: chỉ dưới câu mới nhất */}
+                {reply && done && i === msgs.length - 1 && reply.suggestions.length > 0 && (
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    {reply.suggestions.map((c) => (
+                      <button
+                        key={c}
+                        type="button"
+                        onClick={() => send(c)}
+                        className="rounded-full border border-[var(--color-primary)]/40 bg-white px-3 py-1.5 text-[13px] text-[var(--color-brass)] hover:bg-[var(--color-primary)] hover:text-white"
+                      >
+                        {c}
+                      </button>
+                    ))}
+                  </div>
+                )}
               </div>
-            ))}
+              );
+            })}
 
             {showChips && (
               <div className="flex flex-wrap gap-2 pt-1">
