@@ -11,7 +11,7 @@ import { notifyByEmail } from "@/lib/contact-notify";
 import { streamChatAI, aiProvider, type ChatMsg } from "@/lib/ai-text";
 import { getCatalog, searchProducts, productDetails, systemRules } from "@/lib/chatbot-knowledge";
 import { SITE } from "@/lib/site";
-import { appendChat, markerFilter } from "@/lib/chat-log";
+import { appendChat, answerStream } from "@/lib/chat-log";
 import { aiPickProducts } from "@/lib/chatbot-pick";
 
 export const runtime = "nodejs";
@@ -157,9 +157,9 @@ export async function POST(req: Request) {
       .filter(Boolean)
       .join("\n\n");
 
-    const stream = await streamChatAI({
+    const ask = () => streamChatAI({
       model: process.env.CHATBOT_MODEL?.trim() || undefined,
-      maxTokens: 900,
+      maxTokens: 1500, // chỉ là mức trần; 900 lỡ bị cắt trước khi ra chữ thì câu trả lời rỗng
       system: [
         { text: systemRules() },
         { text: `DANH MỤC SẢN PHẨM ĐANG BÁN TRÊN WEB (tên | link):\n${catalog.text}`, cache: true },
@@ -167,27 +167,9 @@ export async function POST(req: Request) {
       ],
       messages,
     });
-    // chuyển tiếp cho khách, giấu đánh dấu "bí", xong thì lưu câu trả lời
-    const filter = markerFilter();
-    const dec = new TextDecoder();
-    const enc = new TextEncoder();
-    let answer = "";
-    const send = (c: TransformStreamDefaultController<Uint8Array>, text: string) => {
-      if (!text) return;
-      answer += text;
-      c.enqueue(enc.encode(text));
-    };
-    const logged = stream.pipeThrough(
-      new TransformStream<Uint8Array, Uint8Array>({
-        transform(chunk, c) {
-          send(c, filter.push(dec.decode(chunk, { stream: true })));
-        },
-        async flush(c) {
-          const { rest, reason } = filter.end();
-          send(c, rest);
-          await appendChat(sessionId, { r: "assistant", c: answer }, reason ? { unanswered: `${question} → ${reason}` } : {});
-        },
-      })
+    const first = await ask(); // lỗi ngay từ đầu thì rơi xuống catch bên dưới
+    const logged = answerStream(ask, first, FALLBACK, (answer, reason) =>
+      appendChat(sessionId, { r: "assistant", c: answer }, reason ? { unanswered: `${question} → ${reason}` } : {})
     );
     return new Response(logged, { status: 200, headers });
   } catch (e) {
