@@ -18,7 +18,7 @@ export async function aiPickProducts(items: Item[], messages: ChatMsg[]): Promis
 
   const run = async () => {
     const stream = await streamChatAI({
-      model: process.env.CHATBOT_MODEL?.trim() || undefined,
+      model: "claude-haiku-5-5", // luôn dùng bản rẻ, kể cả khi CHATBOT_MODEL đổi sang bản đắt hơn
       maxTokens: 1000,
       system: [
         { text: "Chọn máy trong danh mục đáp ứng nhu cầu khách đang nói tới (hiểu theo công việc cần làm, không chỉ khớp chữ). Chỉ trả về mảng JSON số thứ tự, tối đa 5, hợp nhất đứng trước. Không máy nào hợp thì trả []." },
