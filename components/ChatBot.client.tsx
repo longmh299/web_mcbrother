@@ -12,6 +12,7 @@ import { trackLead } from "@/lib/track";
 type Msg = { role: "user" | "assistant"; content: string };
 
 const STORE = "mcb-chat-v1";
+const newId = () => (typeof crypto !== "undefined" && crypto.randomUUID ? crypto.randomUUID() : "");
 const GREETING: Msg = {
   role: "assistant",
   content:
@@ -94,6 +95,7 @@ export default function ChatBot() {
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
   const [leadId, setLeadId] = useState<string | null>(null);
+  const sessionRef = useRef("");
   const [teaser, setTeaser] = useState(false);
   const listRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
@@ -108,11 +110,12 @@ export default function ChatBot() {
       if (Array.isArray(s?.msgs) && s.msgs.length) setMsgs(s.msgs);
       if (typeof s?.leadId === "string") setLeadId(s.leadId);
       if (s?.open) setOpen(true);
+      if (typeof s?.sessionId === "string") sessionRef.current = s.sessionId;
     } catch {}
   }, []);
   useEffect(() => {
     try {
-      sessionStorage.setItem(STORE, JSON.stringify({ msgs: msgs.slice(-40), leadId, open }));
+      sessionStorage.setItem(STORE, JSON.stringify({ msgs: msgs.slice(-40), leadId, open, sessionId: sessionRef.current }));
     } catch {}
   }, [msgs, leadId, open]);
 
@@ -164,11 +167,12 @@ export default function ChatBot() {
     const ctrl = new AbortController();
     abortRef.current = ctrl;
     let got = "";
+    if (!sessionRef.current) sessionRef.current = newId();
     try {
       const res = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: next, page: pathname, leadId }),
+        body: JSON.stringify({ messages: next, page: pathname, leadId, sessionId: sessionRef.current }),
         signal: ctrl.signal,
       });
 
@@ -204,6 +208,7 @@ export default function ChatBot() {
 
   function reset() {
     abortRef.current?.abort();
+    sessionRef.current = "";
     setMsgs([GREETING]);
     setLeadId(null);
     setBusy(false);

@@ -11,6 +11,8 @@ import { notifyByEmail } from "@/lib/contact-notify";
 import { streamChatAI, aiProvider, type ChatMsg } from "@/lib/ai-text";
 import { getCatalog, searchProducts, productDetails, systemRules } from "@/lib/chatbot-knowledge";
 import { SITE } from "@/lib/site";
+import { appendChat, markerFilter } from "@/lib/chat-log";
+import { aiPickProducts } from "@/lib/chatbot-pick";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -75,6 +77,13 @@ export async function POST(req: Request) {
   const page = String(j?.page ?? "").slice(0, 300);
   const userText = messages.filter((m) => m.role === "user").map((m) => m.content).join("\n");
 
+  // lưu câu của khách ngay, lỡ AI lỗi vẫn còn
+  const sessionId = isUuid(j?.sessionId) ? (j.sessionId as string) : null;
+  const question = messages[messages.length - 1].content;
+  await appendChat(sessionId, { r: "user", c: question }, { page: page || undefined, phone: findPhone(question) });
+  const logFallback = () =>
+    appendChat(sessionId, { r: "assistant", c: FALLBACK }, { unanswered: `${question} → bot lỗi, không trả lời được` });
+
   /* ---------- 1) Lưu liên hệ khi khách để lại SĐT ---------- */
   let leadId: string | null = isUuid(j?.leadId) ? j.leadId : null;
   try {
@@ -113,7 +122,10 @@ export async function POST(req: Request) {
     ...(leadId ? { "x-lead-id": leadId } : {}),
   };
 
-  if (!aiProvider()) return new Response(FALLBACK, { status: 200, headers });
+  if (!aiProvider()) {
+    await logFallback();
+    return new Response(FALLBACK, { status: 200, headers });
+  }
 
   /* ---------- 2) Chuẩn bị kiến thức sản phẩm ---------- */
   try {
@@ -127,6 +139,8 @@ export async function POST(req: Request) {
     const last = messages[messages.length - 1].content;
     const picked = [
       ...(current ? [current] : []),
+      // AI chọn theo nhu cầu trước, dò từ khoá làm dự phòng
+      ...(await aiPickProducts(catalog.items, messages)),
       ...searchProducts(catalog.items, last, 5),
       ...searchProducts(catalog.items, userText, 5),
     ];
@@ -153,9 +167,32 @@ export async function POST(req: Request) {
       ],
       messages,
     });
-    return new Response(stream, { status: 200, headers });
+    // chuyển tiếp cho khách, giấu đánh dấu "bí", xong thì lưu câu trả lời
+    const filter = markerFilter();
+    const dec = new TextDecoder();
+    const enc = new TextEncoder();
+    let answer = "";
+    const send = (c: TransformStreamDefaultController<Uint8Array>, text: string) => {
+      if (!text) return;
+      answer += text;
+      c.enqueue(enc.encode(text));
+    };
+    const logged = stream.pipeThrough(
+      new TransformStream<Uint8Array, Uint8Array>({
+        transform(chunk, c) {
+          send(c, filter.push(dec.decode(chunk, { stream: true })));
+        },
+        async flush(c) {
+          const { rest, reason } = filter.end();
+          send(c, rest);
+          await appendChat(sessionId, { r: "assistant", c: answer }, reason ? { unanswered: `${question} → ${reason}` } : {});
+        },
+      })
+    );
+    return new Response(logged, { status: 200, headers });
   } catch (e) {
     console.error("CHAT_API_ERROR", e);
+    await logFallback();
     return new Response(FALLBACK, { status: 200, headers });
   }
 }

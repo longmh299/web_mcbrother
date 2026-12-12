@@ -210,3 +210,16 @@ model QuoteWriteUp {
   quoteUpdatedAt DateTime
   updatedAt      DateTime @default(now()) @updatedAt
 }
+
+/// Cuộc chat với bot tư vấn
+model ChatSession {
+  id         String   @id
+  messages   Json     @default("[]")
+  unanswered String[] @default([])
+  phone      String?
+  page       String?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @default(now()) @updatedAt
+
+  @@index([updatedAt])
+}
